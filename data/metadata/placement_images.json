@@ -1,0 +1,282 @@
+{
+  "source_page": "https://duk.ac.in/academics/placement/",
+  "crawled_at": "2026-11-06T10:01:12+00:00",
+  "count": 25,
+  "images": [
+    {
+      "company": "tcs",
+      "category": "logo",
+      "url": "https://duk.ac.in/data/2026/03/tcs.png",
+      "alt": "tcs logo",
+      "file": "data/placement_images/logo/tcs.png",
+      "sha256": "9c6e1bdb733a69606bb1f9c5b6d0e4b3ec5c002ba761b373d82e514eed5fb6b6",
+      "bytes": 10731,
+      "content_type": "image/png",
+      "duplicate": false
+    },
+    {
+      "company": "reflections",
+      "category": "logo",
+      "url": "https://duk.ac.in/data/2026/03/reflections.png",
+      "alt": "reflections logo",
+      "file": "data/placement_images/logo/reflections.png",
+      "sha256": "259438fc239f4a978649849f3fea9df833a4186bc7241d33071e0bcd20f81130",
+      "bytes": 2405,
+      "content_type": "image/png",
+      "duplicate": false
+    },
+    {
+      "company": "data beat",
+      "category": "logo",
+      "url": "https://duk.ac.in/data/2026/03/data.png",
+      "alt": "data beat logo",
+      "file": "data/placement_images/logo/data_beat.png",
+      "sha256": "16addd9ed4f18e001d21d5656f0608e6bcc3dcc0bb1e39f691d5a2d391d2f1fe",
+      "bytes": 5695,
+      "content_type": "image/png",
+      "duplicate": false
+    },
+    {
+      "company": "tata elxsi",
+      "category": "logo",
+      "url": "https://duk.ac.in/data/2026/03/tata.png",
+      "alt": "tata elxsi logo",
+      "file": "data/placement_images/logo/tata_elxsi.png",
+      "sha256": "0ab6f2f4e2200f9fe69ab702c48265850c73e5d9c40098499a9a5543f299d574",
+      "bytes": 5054,
+      "content_type": "image/png",
+      "duplicate": false
+    },
+    {
+      "company": "quest",
+      "category": "logo",
+      "url": "https://duk.ac.in/data/2026/03/quest.png",
+      "alt": "quest logo",
+      "file": "data/placement_images/logo/quest.png",
+      "sha256": "e60421d564a4b72cfddf1f0dfdd407ed2a3d5bf688667e57c0615e906098e4c3",
+      "bytes": 11921,
+      "content_type": "image/png",
+      "duplicate": false
+    },
+    {
+      "company": "nest",
+      "category": "logo",
+      "url": "https://duk.ac.in/data/2026/03/nest.jpg",
+      "alt": "nest logo",
+      "file": "data/placement_images/logo/nest.jpg",
+      "sha256": "2e93492f16d2968e7cfe38271c9c9cb796323bc820078765f06c7ed5a728cd56",
+      "bytes": 11792,
+      "content_type": "image/jpeg",
+      "duplicate": false
+    },
+    {
+      "company": "ibs",
+      "category": "logo",
+      "url": "https://duk.ac.in/data/2026/03/ibs.png",
+      "alt": "ibs logo",
+      "file": "data/placement_images/logo/ibs.png",
+      "sha256": "e3f6c9233c024a3affe386ed6ddccedc71015e597ff7f24362b5b7db9f7c5a7a",
+      "bytes": 3459,
+      "content_type": "image/png",
+      "duplicate": false
+    },
+    {
+      "company": "innovation",
+      "category": "logo",
+      "url": "https://duk.ac.in/data/2026/03/innovation.jpg",
+      "alt": "innovation logo",
+      "file": "data/placement_images/logo/innovation.jpg",
+      "sha256": "d14922249b08e4401f316a16abb178b3566ff111198b7e25516c95540f26df07",
+      "bytes": 8172,
+      "content_type": "image/jpeg",
+      "duplicate": false
+    },
+    {
+      "company": "allianz",
+      "category": "logo",
+      "url": "https://duk.ac.in/data/2026/03/allianz.png",
+      "alt": "allianz logo",
+      "file": "data/placement_images/logo/allianz.png",
+      "sha256": "078d96071a927e9716545f03b05b376c7df3c2ffa1ae0fe24c0427322d061295",
+      "bytes": 6088,
+      "content_type": "image/png",
+      "duplicate": false
+    },
+    {
+      "company": "discover",
+      "category": "logo",
+      "url": "https://duk.ac.in/data/2026/03/discover.png",
+      "alt": "discover logo",
+      "file": "data/placement_images/logo/discover.png",
+      "sha256": "b79cc3d2a0fc1d0f3ff1625fabd994cb35d50e785e31dded2fc044e8f2b32644",
+      "bytes": 6326,
+      "content_type": "image/png",
+      "duplicate": false
+    },
+    {
+      "company": "chubb",
+      "category": "logo",
+      "url": "https://duk.ac.in/data/2026/03/chubb.png",
+      "alt": "chubb logo",
+      "file": "data/placement_images/logo/chubb.png",
+      "sha256": "a86792311f8e03aee6b92a39fd474dd53cdd7eb55dd76b6dc334d1028db559ac",
+      "bytes": 1157,
+      "content_type": "image/png",
+      "duplicate": false
+    },
+    {
+      "company": "cos grid",
+      "category": "logo",
+      "url": "https://duk.ac.in/data/2026/03/cos.png",
+      "alt": "cos grid logo",
+      "file": "data/placement_images/logo/cos_grid.png",
+      "sha256": "66582d1c6700e885f68206d40593774b7075161608f35c44299e4b422a8ff1e3",
+      "bytes": 8715,
+      "content_type": "image/png",
+      "duplicate": false
+    },
+    {
+      "company": "techolution",
+      "category": "logo",
+      "url": "https://duk.ac.in/data/2026/03/tech.png",
+      "alt": "techolution logo",
+      "file": "data/placement_images/logo/techolution.png",
+      "sha256": "701e0cbcd7576855d3c23630fdc7e757a744e2fcb589c4c78bef06b659a7b494",
+      "bytes": 3939,
+      "content_type": "image/png",
+      "duplicate": false
+    },
+    {
+      "company": "vishista",
+      "category": "logo",
+      "url": "https://duk.ac.in/data/2026/03/vishista.png",
+      "alt": "vishista logo",
+      "file": "data/placement_images/logo/vishista.png",
+      "sha256": "adc8096b0f9719e653618a35176d4a65394e1a69d6bb32b42181eb55fc5a1668",
+      "bytes": 10012,
+      "content_type": "image/png",
+      "duplicate": false
+    },
+    {
+      "company": "cleareye",
+      "category": "logo",
+      "url": "https://duk.ac.in/data/2026/03/cleareye.png",
+      "alt": "cleareye logo",
+      "file": "data/placement_images/logo/cleareye.png",
+      "sha256": "6e56c65839b538fbf7f3fd2c63768e15c3f2bd90ed1960f1ecd4acbcc6661359",
+      "bytes": 3184,
+      "content_type": "image/png",
+      "duplicate": false
+    },
+    {
+      "company": "ayruz",
+      "category": "logo",
+      "url": "https://duk.ac.in/data/2026/03/ayruz.png",
+      "alt": "ayruz logo",
+      "file": "data/placement_images/logo/ayruz.png",
+      "sha256": "775e8bc23e42594727047dfef03a19d4f3a8a6c99469d7690b736789336a56d4",
+      "bytes": 4945,
+      "content_type": "image/png",
+      "duplicate": false
+    },
+    {
+      "company": "pwc",
+      "category": "logo",
+      "url": "https://duk.ac.in/data/2026/03/pwc.png",
+      "alt": "pwc logo",
+      "file": "data/placement_images/logo/pwc.png",
+      "sha256": "4454700c02a7554c5992eef15f926d9e5ce2ed821cf92c924da770e9dec99e1a",
+      "bytes": 3068,
+      "content_type": "image/png",
+      "duplicate": false
+    },
+    {
+      "company": "ey",
+      "category": "logo",
+      "url": "https://duk.ac.in/data/2026/03/ey.png",
+      "alt": "ey logo",
+      "file": "data/placement_images/logo/ey.png",
+      "sha256": "27cc81cc9fa929816e605a0bb8d9cad01096fd2c5ed92e2a3e94db852c07faa8",
+      "bytes": 3098,
+      "content_type": "image/png",
+      "duplicate": false
+    },
+    {
+      "company": "trois",
+      "category": "logo",
+      "url": "https://duk.ac.in/data/2026/03/trois.jpg",
+      "alt": "trois logo",
+      "file": "data/placement_images/logo/trois.jpg",
+      "sha256": "80e53904a9388570a9b1548227e4720d33b3e1326d9970e263d9dc73bd1937af",
+      "bytes": 6436,
+      "content_type": "image/jpeg",
+      "duplicate": false
+    },
+    {
+      "company": "federal bank",
+      "category": "logo",
+      "url": "https://duk.ac.in/data/2026/03/federal.png",
+      "alt": "federal bank logo",
+      "file": "data/placement_images/logo/federal_bank.png",
+      "sha256": "f104ac9a3f45ec3de158365856eb06882260bc85a710b10bb79547728b2b50a5",
+      "bytes": 8689,
+      "content_type": "image/png",
+      "duplicate": false
+    },
+    {
+      "company": "h and r block",
+      "category": "logo",
+      "url": "https://duk.ac.in/data/2026/03/hr.png",
+      "alt": "h and r block logo",
+      "file": "data/placement_images/logo/h_and_r_block.png",
+      "sha256": "48a4f055da2ee06ddc7fab7a47660921d2f00fb81437cc1aed4ae356b276aef0",
+      "bytes": 2984,
+      "content_type": "image/png",
+      "duplicate": false
+    },
+    {
+      "company": "dat beat",
+      "category": "logo",
+      "url": "https://duk.ac.in/data/2026/03/dat.png",
+      "alt": "dat beat logo",
+      "file": "data/placement_images/logo/dat_beat.png",
+      "sha256": "693bef7dc90d72e490aaadc7c46eccf7bd18790c865d562f6cae7a8020b2edf8",
+      "bytes": 4440,
+      "content_type": "image/png",
+      "duplicate": false
+    },
+    {
+      "company": "NUmber",
+      "category": "logo",
+      "url": "https://duk.ac.in/data/2026/03/NUmber.png",
+      "alt": "NUmber logo",
+      "file": "data/placement_images/logo/number.png",
+      "sha256": "c55304a4562d4f3066404b46ebd5131953736382c6c8dbef5e2c8925c982b250",
+      "bytes": 8249,
+      "content_type": "image/png",
+      "duplicate": false
+    },
+    {
+      "company": "NUNAM",
+      "category": "logo",
+      "url": "https://duk.ac.in/data/2026/03/NUNAM.jpg",
+      "alt": "NUNAM logo",
+      "file": "data/placement_images/logo/nunam.jpg",
+      "sha256": "3d7afba1d8636ed744521ae01c9f54417914d9ab9528e2467fe0b5bf0a5a517b",
+      "bytes": 6381,
+      "content_type": "image/jpeg",
+      "duplicate": false
+    },
+    {
+      "company": "ibm",
+      "category": "logo",
+      "url": "https://duk.ac.in/data/2026/03/IBM.png",
+      "alt": "ibm logo",
+      "file": "data/placement_images/logo/ibm.png",
+      "sha256": "cedaa76426f047d9461ea0e74b1b1972e93b46f93320d882ef285f6acdf93190",
+      "bytes": 1141,
+      "content_type": "image/png",
+      "duplicate": false
+    }
+  ]
+}

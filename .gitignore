@@ -1,0 +1,28 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# Generated / large artefacts (rebuild with the crawler + ingestion)
+data/vectordb/
+data/bm25_index.pkl
+data/chunks.jsonl
+data/chat_logs/
+data/logs/
+data/finetune/
+models/
+evals/reports/
+
+# deployment
+dist/
+deploy/*/.env
+**/.env
+
+# secrets: never commit SSH keys or certificates
+*.pem
+*.key
+*.ppk
+
+# tooling caches
+.pytest_cache/

@@ -1,0 +1,12 @@
+# Overlay: give the Ollama container the NVIDIA GPU.
+# Requires the NVIDIA driver on the host (Docker Desktop + WSL2 on Windows).
+#   docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d
+services:
+  ollama:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

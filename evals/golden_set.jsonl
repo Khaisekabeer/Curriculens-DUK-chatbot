@@ -1,0 +1,50 @@
+{"question": "What are the course outcomes of Web Engineering?", "expected_course": "Web Engineering", "type": "title"}
+{"question": "What topics are covered in module 4 of Web Engineering?", "expected_course": "Web Engineering", "type": "title"}
+{"question": "Which course teaches CRUD operations with Django and REST APIs?", "expected_course": "Web Engineering", "type": "topic"}
+{"question": "What is course M4220252 about?", "expected_course": "Web Engineering", "type": "code"}
+{"question": "How many credits is the Generative AI course?", "expected_course": "Generative AI", "type": "title"}
+{"question": "Which course covers transformers, large language models and diffusion models?", "expected_course": "Generative AI", "type": "topic"}
+{"question": "What are the reference books for Natural Language Processing and Information Retrieval?", "expected_course": "Natural Language Processing and Information Retrieval", "type": "title"}
+{"question": "Which course teaches tokenization, POS tagging and named entity recognition?", "expected_course": "Natural Language Processing", "type": "topic"}
+{"question": "What does the Deep learning and MLOps course cover?", "expected_course": "Deep learning and MLOps", "type": "title"}
+{"question": "Syllabus of the course on model deployment, CNNs and MLOps pipelines", "expected_course": "Deep learning and MLOps", "type": "paraphrase"}
+{"question": "What are the modules in Data Structures and Algorithms?", "expected_course": "Data Structures and Algorithm", "type": "title"}
+{"question": "Which course covers sorting, trees, graphs and dynamic programming?", "expected_course": "Data Structures and Algorithm", "type": "topic"}
+{"question": "What is taught in Ethics in Data?", "expected_course": "Ethics in Data", "type": "title"}
+{"question": "Course outcomes for Computational Neuroscience", "expected_course": "Computational Neuroscience", "type": "title"}
+{"question": "Which course models neurons using cable theory and Kirchhoff's laws?", "expected_course": "Computational Neuroscience", "type": "topic"}
+{"question": "What does Big Data Technologies and Cloud Computing teach about Apache Spark?", "expected_course": "Big Data Technologies and Cloud Computing", "type": "title"}
+{"question": "Which elective covers graph neural networks and node embeddings?", "expected_course": "Machine Learning with Graphs", "type": "topic"}
+{"question": "Modules of the Reinforcement Learning course", "expected_course": "Reinforcement Learning", "type": "title"}
+{"question": "What are the course outcomes of Optimization Techniques?", "expected_course": "Optimization Techniques", "type": "title"}
+{"question": "Which course covers Markov chains and Poisson processes?", "expected_course": "Stochastic Processes", "type": "topic"}
+{"question": "What is in the Python Programming for Data Analytics course?", "expected_course": "Python Programming for Data Analytics", "type": "title"}
+{"question": "Syllabus of Database Architecture and Analytics", "expected_course": "Database Architecture and Analytics", "type": "title"}
+{"question": "Which course covers distributed databases and query optimization in 2026?", "expected_course": "Database Architecture and Analytics", "year": "2026", "type": "topic"}
+{"question": "What does the Predictive Analytics course include?", "expected_course": "Predictive Analytics", "type": "title"}
+{"question": "Topics in Data Analytics and Visualization", "expected_course": "Data Analytics and Visualization", "type": "title"}
+{"question": "What is covered in the Bioinformatics course?", "expected_course": "Bioinformatics", "type": "title"}
+{"question": "Which course introduces sequence alignment and biological databases?", "expected_course": "Bioinformatics", "type": "topic"}
+{"question": "Syllabus for Geographic Information System (GIS)", "expected_course": "Geographic Information System", "type": "title"}
+{"question": "What are the outcomes of Financial Econometrics?", "expected_course": "Financial Econometrics", "type": "title"}
+{"question": "Which FinTech course covers options, futures and the Black-Scholes model?", "expected_course": "Derivative Pricing", "type": "topic"}
+{"question": "What is taught in Portfolio Management?", "expected_course": "Portfolio Management", "type": "title"}
+{"question": "What does the Algorithmic Trading course cover?", "expected_course": "Algorithmic Trading", "type": "title"}
+{"question": "Bridge course on linear algebra and probability: what are its modules?", "expected_course": "Linear Algebra and Probability", "type": "title"}
+{"question": "What are the modules of Data Security?", "expected_course": "Data Security", "type": "title"}
+{"question": "What does Anomaly Detection and Fraud Analytics teach?", "expected_course": "Anomaly Detection and Fraud Analytics", "type": "title"}
+{"question": "Syllabus of Healthcare Analytics", "expected_course": "Healthcare Analytics", "type": "title"}
+{"question": "Which course covers CUDA programming and parallel computing?", "expected_course": "Parallel", "type": "topic"}
+{"question": "What is covered in Quantum Mechanics for MSc Applied Physics?", "expected_course": "Quantum Mechanics", "type": "title"}
+{"question": "Signal Processing course outcomes in the electronics programme", "expected_course": "Signal Processing", "type": "title"}
+{"question": "Which physics course covers ensembles, partition functions and Bose-Einstein statistics?", "expected_course": "Statistical Physics", "type": "topic"}
+{"question": "What is taught in VLSI Technology?", "expected_course": "VLSI Technology", "type": "title"}
+{"question": "Which lab course uses OpenLANE and Sky130 for mixed signal chip design?", "expected_course": "Mixed Signal VLSI", "type": "topic"}
+{"question": "What does Population and Community and Ecosystem Ecology cover in MSc Ecology?", "expected_course": "Population", "type": "title"}
+{"question": "Which ecology course teaches multivariate statistics for ecological data?", "expected_course": "Multivariate Statistics", "type": "topic"}
+{"question": "Spatial Data Analytics syllabus in 2023", "expected_course": "Spatial Data Analytics", "year": "2023", "type": "title"}
+{"question": "What was taught in Introduction to Computer Science in the 2022 syllabus?", "expected_course": "Introduction to Computer Science", "year": "2022", "type": "title"}
+{"question": "Teach me CSS selectors with examples", "type": "teaching"}
+{"question": "Explain the Singleton design pattern like I am a beginner", "type": "teaching"}
+{"question": "What is the capital of France?", "type": "out_of_scope"}
+{"question": "What is the fee structure for MSc Data Science?", "type": "out_of_scope"}

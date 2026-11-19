@@ -1,0 +1,18 @@
+# {$DOMAIN} comes from deploy/oracle/.env:
+#   DOMAIN=:80                       plain HTTP on the server's public IP (first test)
+#   DOMAIN=your-name.duckdns.org     Caddy gets a free Let's Encrypt certificate
+#                                    and serves HTTPS, redirecting HTTP to HTTPS
+{$DOMAIN} {
+	reverse_proxy app:8000 {
+		# Pass each streamed token on immediately (Server-Sent Events)
+		flush_interval -1
+	}
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+
+	log
+}

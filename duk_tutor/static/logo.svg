@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DUK Tutor">
+  <!-- Tile -->
+  <rect width="64" height="64" rx="16" fill="#0a0a0a"/>
+  <!-- "D" for DUK, drawn as one thick stroke -->
+  <path d="M21 17.5v29h10a14.5 14.5 0 0 0 0-29z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Four-point spark inside the D = the AI tutor -->
+  <path d="M32.5 25.5c.7 4.3 1.7 5.3 6 6-4.3.7-5.3 1.7-6 6-.7-4.3-1.7-5.3-6-6 4.3-.7 5.3-1.7 6-6z" fill="#fff"/>
+</svg>

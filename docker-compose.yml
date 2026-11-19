@@ -1,0 +1,61 @@
+# ======================================================================
+# DUK AI Tutor — full stack
+#
+#   ollama       LLM server (models stored in a named volume)
+#   ollama-init  one-shot job: pulls the LLM, then exits
+#   app          FastAPI + web UI on http://localhost:8000
+#
+# First run:
+#   docker compose up -d ollama ollama-init
+#   docker compose run --rm app python -m duk_tutor.ingest     # build indexes
+#   docker compose up -d app
+#
+# NVIDIA GPU for Ollama:
+#   docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d
+# ======================================================================
+
+services:
+  ollama:
+    image: ollama/ollama:0.40.6
+    volumes:
+      - ollama_models:/root/.ollama
+    ports:
+      - "11434:11434"
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  ollama-init:
+    image: ollama/ollama:0.40.6
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["ollama", "pull", "${DUK_LLM_MODEL:-llama3.2:latest}"]
+    depends_on:
+      ollama:
+        condition: service_healthy
+    restart: "no"
+
+  app:
+    build: .
+    image: duk-tutor:latest
+    ports:
+      - "8000:8000"
+    environment:
+      DUK_OLLAMA_HOST: ${DUK_OLLAMA_HOST:-http://ollama:11434}
+      DUK_LLM_MODEL: ${DUK_LLM_MODEL:-llama3.2:latest}
+      DUK_EMBEDDING_MODEL: ${DUK_EMBEDDING_MODEL:-BAAI/bge-small-en-v1.5}
+    volumes:
+      - ./data:/app/data          # PDFs + indexes + chat logs live on the host
+      - ./models:/app/models:ro   # fine-tuned models (read-only)
+    depends_on:
+      ollama:
+        condition: service_healthy
+      ollama-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+volumes:
+  ollama_models:

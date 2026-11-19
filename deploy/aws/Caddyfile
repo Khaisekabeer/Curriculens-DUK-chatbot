@@ -1,0 +1,19 @@
+# ======================================================================
+# Caddy Reverse Proxy Configuration for CurricuLens on AWS EC2
+# ======================================================================
+
+{$DOMAIN} {
+	reverse_proxy app:8000 {
+		# Disable buffering so Server-Sent Events (streaming answers) pass through instantly
+		flush_interval -1
+	}
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+
+	log
+}
+

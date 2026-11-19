@@ -1,0 +1,9 @@
+# Keep LF line endings in the repo and on checkout: shell scripts, Dockerfiles
+# and YAML must run unchanged on the Linux server and in CI.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.pdf binary
+*.png binary
+*.jpg binary
+*.svg text

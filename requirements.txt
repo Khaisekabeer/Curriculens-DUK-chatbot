@@ -1,0 +1,32 @@
+# DUK AI Tutor — runtime dependencies (what the app / Docker image needs)
+# ----------------------------------------------------------------------
+# PyTorch is installed separately (CPU or CUDA build) — see docs/08-docker.md
+# and docs/06-fine-tuning.md.
+
+# PDF text extraction
+pymupdf>=1.24,<2
+
+# Retrieval
+# Pinned to the versions tested on the dev laptop (Nov 2026), so a server
+# build installs exactly what was evaluated. Upgrade deliberately, then re-run evals.
+chromadb==1.5.9                # vector database (dense search)
+rank_bm25>=0.2.2               # keyword search (sparse)
+sentence-transformers==3.0.1   # bi-encoder + cross-encoder
+transformers==4.57.1           # pinned: sentence-transformers 3.0 predates transformers 5
+huggingface-hub==0.36.0
+
+# LLM client
+ollama==0.6.2
+
+# Web API
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.7
+pydantic-settings>=2.3
+
+# Terminal UI
+rich>=13
+
+# Crawler (crawl.py)
+requests>=2.31
+beautifulsoup4>=4.12

@@ -1,0 +1,80 @@
+# ======================================================================
+# DUK AI Tutor on ONE public server (Oracle Cloud Always Free, ARM64)
+#
+#   internet ──► caddy :80/:443 ──► app :8000 ──► ollama :11434
+#                (public, HTTPS)    (internal)    (internal ONLY: no auth!)
+#
+# Only Caddy publishes ports. The app and Ollama are reachable only on the
+# private Docker network that Compose creates for these services.
+#
+# Used by deploy/oracle/setup.sh. Settings come from deploy/oracle/.env.
+# Day-to-day commands are in docs/13-oracle-free-tier.md.
+# ======================================================================
+
+name: duk-tutor
+
+services:
+  ollama:
+    image: ollama/ollama:0.40.6            # multi-arch: has an arm64 build
+    environment:
+      # -1 = keep the model in RAM forever: no 30-60 s reload on the first
+      # question after a quiet period (and the VM never looks "idle" to Oracle).
+      OLLAMA_KEEP_ALIVE: ${OLLAMA_KEEP_ALIVE:--1}
+      OLLAMA_NUM_PARALLEL: "1"             # 2 CPU cores: answer one question at a time
+      OLLAMA_MAX_LOADED_MODELS: "1"
+    volumes:
+      - ollama_models:/root/.ollama
+    # No "ports:" on purpose. Ollama has no authentication; publishing 11434
+    # would let anyone on the internet run models on your server.
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+
+  app:
+    build:
+      context: ../..                       # the project root (same Dockerfile as local Docker)
+    image: duk-tutor:latest
+    # --proxy-headers: trust X-Forwarded-For from Caddy, so the rate limiter
+    # sees each visitor's real IP instead of Caddy's. Safe because the app
+    # port is not published: only Caddy can reach it.
+    command: ["uvicorn", "duk_tutor.api:app", "--host", "0.0.0.0", "--port", "8000",
+              "--proxy-headers", "--forwarded-allow-ips", "*"]
+    environment:
+      DUK_OLLAMA_HOST: http://ollama:11434
+      DUK_LLM_MODEL: ${DUK_LLM_MODEL:-llama3.2:latest}
+      DUK_TOP_K: ${DUK_TOP_K:-6}
+      DUK_RATE_LIMIT_PER_MINUTE: ${DUK_RATE_LIMIT_PER_MINUTE:-6}
+      DUK_CORS_ORIGINS: "[]"               # the UI is same-origin; no other site may call the API
+      DUK_EMBED_BATCH_SIZE: "16"           # 12 GB RAM allows bigger ingestion batches than the laptop
+      OMP_NUM_THREADS: "2"
+    volumes:
+      - ../../data:/app/data               # PDFs, index, chat logs (on the VM's disk: survives restarts)
+      - ../../evals/reports:/app/evals/reports
+    expose: ["8000"]
+    depends_on:
+      ollama:
+        condition: service_healthy
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2.11                      # reverse proxy + automatic HTTPS (Let's Encrypt)
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:-:80}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data                   # certificates live here: keep this volume
+      - caddy_config:/config
+    depends_on:
+      - app
+    restart: unless-stopped
+
+volumes:
+  ollama_models:
+  caddy_data:
+  caddy_config:

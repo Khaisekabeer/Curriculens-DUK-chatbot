@@ -1,0 +1,21 @@
+# Keep the build context small: data and models are mounted as volumes,
+# never baked into the image.
+data/
+models/
+legacy/
+docs/
+tests/
+finetune/
+**/__pycache__/
+*.pyc
+.venv/
+venv/
+.git/
+.env
+.agents/
+*.md
+!README.md
+
+deploy/
+dist/
+**/.env

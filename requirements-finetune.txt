@@ -1,0 +1,10 @@
+# Extra dependencies for finetune/  (NOT installed in the Docker image)
+# Install a CUDA build of PyTorch first for LLM fine-tuning, e.g.:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu121
+-r requirements.txt
+datasets>=2.20
+accelerate>=0.33
+transformers>=4.45
+peft>=0.12
+trl>=0.20
+bitsandbytes>=0.43
