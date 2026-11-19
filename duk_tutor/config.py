@@ -51,19 +51,32 @@ class Settings(BaseSettings):
     # 3B model fail to load on a 4 GB GTX 1650. Prompt budget at 4096:
     # rules ~350 + 6 sources ~2,500 + trimmed history ~600 + answer.
     num_ctx: int = 4096
-    history_chars: int = 600         # each history message is trimmed to this
-    rewrite_followups: bool = True   # condense follow-up questions using history
-    max_history_turns: int = 4       # user+assistant messages kept as memory
+    # Answer-length cap. On a 2-vCPU CPU server the model WRITES only ~6-9
+    # tokens/s, so answer length dominates latency (400 words ≈ 70 s).
+    # The prompt asks for concise answers; this is the hard stop.
+    max_answer_tokens: int = 500
+    # CPU threads for the LLM. 0 = Ollama's default (one per PHYSICAL core).
+    # On a 2-vCPU instance (1 core + hyperthread) 2 measured ~12-15% faster.
+    llm_threads: int = 0
+    # History: 6 messages × 400 chars ≈ the same prompt budget as the old
+    # 4 × 600, but remembers one more full exchange (student messages are short).
+    history_chars: int = 400         # each history message is trimmed to this
+    rewrite_followups: bool = True   # resolve follow-up questions using history
+    # False: follow-ups are searched as "<topic question> <follow-up>" — no LLM
+    # call. True: an extra LLM call rewrites them (measured 5-13 s on 2 vCPU).
+    llm_rewrite: bool = False
+    max_history_turns: int = 6       # user+assistant messages kept as memory
 
     # ---- Retrieval ----
     fetch_k: int = 25        # candidates from EACH retriever (dense, sparse)
     # Fused candidates sent to the cross-encoder. Measured on the golden set:
     # 30 → MRR 1.00 at 3.0 s p50; 12 → MRR 1.00 at 1.1 s p50. Cost is linear in k.
     rerank_k: int = 12
-    top_k: int = 6           # max sources that go into the prompt
-    # Prompt budget for sources. 4096-token window ≈ rules 450 + history 600
-    # + sources ~1,800 (7,000 chars) + room for a long answer.
-    context_budget_chars: int = 7000
+    top_k: int = 4           # max sources that go into the prompt
+    # Prompt budget for sources. Every prompt token costs prefill time on CPU
+    # (~70-350 tok/s measured on 2 vCPU). 5,000 chars ≈ 1,250 tokens still
+    # fits ~80% of whole course sections (median ~3,000 chars) in one source.
+    context_budget_chars: int = 5000
     expand_sections: bool = True     # small-to-big: send whole course sections
     rrf_k: int = 60          # Reciprocal Rank Fusion constant
     # Below this top-1 cross-encoder score, sources are flagged low-confidence

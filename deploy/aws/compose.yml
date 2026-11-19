@@ -35,7 +35,8 @@ services:
     environment:
       DUK_OLLAMA_HOST: http://ollama:11434
       DUK_LLM_MODEL: ${DUK_LLM_MODEL:-llama3.2:latest}
-      DUK_TOP_K: ${DUK_TOP_K:-6}
+      DUK_TOP_K: ${DUK_TOP_K:-4}
+      DUK_LLM_THREADS: ${DUK_LLM_THREADS:-0}
       DUK_RATE_LIMIT_PER_MINUTE: ${DUK_RATE_LIMIT_PER_MINUTE:-10}
       DUK_CORS_ORIGINS: "[]"
       DUK_EMBED_BATCH_SIZE: "32"

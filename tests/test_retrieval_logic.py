@@ -85,3 +85,26 @@ def test_smalltalk_skips_retrieval_but_real_questions_do_not():
                 "thanks, now explain CSS selectors", "what is web engineering",
                 "credits of data security", "ok so which programme offers it"]:
         assert not is_smalltalk(msg), msg
+
+
+def test_followups_are_searched_with_the_topic_question_without_an_llm():
+    from duk_tutor.tutor import contextual_query, topic_question
+
+    history = [
+        {"role": "user", "content": "what are the modules of web engineering"},
+        {"role": "assistant", "content": "Web Engineering (M4220252) has 4 modules..."},
+        {"role": "user", "content": "explain module 2 of it"},
+        {"role": "assistant", "content": "Module 2 covers JavaScript..."},
+        {"role": "user", "content": "thanks"},
+        {"role": "assistant", "content": "You're welcome!"},
+    ]
+    # follow-ups and small talk are skipped when looking for the topic
+    assert topic_question(history) == "what are the modules of web engineering"
+    assert contextual_query("which course is it for", history) == (
+        "what are the modules of web engineering which course is it for"
+    )
+    # no history → unchanged; topic already in the query → not duplicated
+    assert contextual_query("which course is it for", []) == "which course is it for"
+    assert contextual_query("what are the modules of web engineering", history[:2]) == (
+        "what are the modules of web engineering"
+    )

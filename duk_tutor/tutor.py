@@ -47,6 +47,10 @@ general knowledge. Use the sources to stay aligned with what the syllabus covers
 STYLE: Use Markdown (headings, bullet points, tables, code blocks). Be clear and \
 encouraging. For teaching requests, end with one short question that checks \
 understanding.
+
+LENGTH: Be concise. Answer in under 200 words unless the student asks you to \
+teach, explain in detail, or give the full syllabus. Prefer compact bullet \
+lists over long paragraphs.
 """
 
 # Few-shot prompt: small models follow worked EXAMPLES far more reliably than
@@ -142,9 +146,40 @@ _FOLLOWUP_CUES = re.compile(
     r"earlier|again|more|also|else|another|the course|this course|that course|"
     r"which one|which course|what about|how about|and the|module\s*\d|unit\s*\d|"
     r"part\s*\d|first one|second one|last one|explain further|each module|"
-    r"all (?:the )?modules|every module|whole|entire|in detail|more detail|elaborate)\b",
+    r"all (?:the )?modules|every module|whole|entire|in detail|more detail|elaborate|"
+    r"continue|go on|keep going)\b",
     re.IGNORECASE,
 )
+
+
+def topic_question(history: list[dict]) -> str:
+    """
+    The most recent student message that set a topic on its own — skipping
+    follow-ups and small talk, which only point back at it.
+
+    history: "modules of web engineering", "explain module 2 of it", "thanks"
+    → "modules of web engineering"
+    """
+    user_msgs = [m["content"] for m in history if m.get("role") == "user"]
+    for msg in reversed(user_msgs[-4:]):
+        if not looks_like_followup(msg) and not is_smalltalk(msg):
+            return msg[:200]
+    return user_msgs[-1][:200] if user_msgs else ""
+
+
+def contextual_query(query: str, history: list[dict]) -> str:
+    """
+    Search query for a follow-up WITHOUT an LLM call: prepend the topic question.
+
+    "which course is it for" + topic "modules of web engineering"
+    → "modules of web engineering which course is it for"
+
+    BM25 picks up the course name, the dense retriever gets the topic, and the
+    cross-encoder still ranks against this combined text. The answering LLM
+    sees the full (trimmed) history anyway, so it can resolve "it" itself.
+    """
+    topic = topic_question(history)
+    return f"{topic} {query}" if topic and topic.lower() not in query.lower() else query
 
 
 def keeps_user_words(original: str, rewritten: str, min_ratio: float = 1 / 3) -> bool:
@@ -259,6 +294,8 @@ class Tutor:
             return found
 
         def rewrite(q: str) -> str:
+            if not s.llm_rewrite:
+                return contextual_query(q, history)   # instant, no LLM call
             t0 = time.perf_counter()
             out = self.rewrite(q, history)
             timings["condense_s"] += round(time.perf_counter() - t0, 3)
@@ -271,7 +308,11 @@ class Tutor:
         # Path B — no cue, but retrieval is weak and there is history (typo'd
         # follow-ups like "is the only thi much content"): try a rewrite, and
         # keep it only if it passes the guardrail AND retrieves better.
-        if can_rewrite and search_query == query and not is_confident(ranked, s.min_rerank_score):
+        # LLM mode only: the deterministic "<topic> <query>" always keeps the
+        # student's words, so the guardrail could not stop it from hijacking a
+        # genuinely new topic ("Contributing to Stockfish" + old course).
+        if (can_rewrite and s.llm_rewrite and search_query == query
+                and not is_confident(ranked, s.min_rerank_score)):
             candidate = rewrite(query)
             if candidate != query and keeps_user_words(query, candidate):
                 alt = search(candidate)
