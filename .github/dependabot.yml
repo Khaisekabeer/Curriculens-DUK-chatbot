@@ -1,0 +1,24 @@
+# Weekly update PRs. Each PR runs the test job before you merge, and merging
+# deploys through the normal pipeline (with health check + rollback).
+# Minor/patch bumps are grouped into one PR per ecosystem to keep noise low;
+# security fixes still arrive as soon as GitHub publishes an advisory.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: "/"
+    schedule: { interval: weekly }
+    groups:
+      python-minor-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: docker
+    directory: "/"
+    schedule: { interval: weekly }
+  - package-ecosystem: docker-compose
+    directory: "/deploy/aws"
+    schedule: { interval: weekly }
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule: { interval: weekly }
+    groups:
+      actions:
+        patterns: ["*"]

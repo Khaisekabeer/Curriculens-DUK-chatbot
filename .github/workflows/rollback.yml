@@ -1,0 +1,36 @@
+# Manual rollback: Actions → rollback → Run workflow → enter an image tag
+# (e.g. sha-1a2b3c4 — every deployed commit has one in ghcr.io).
+name: rollback
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Image tag to deploy (e.g. sha-1a2b3c4 or 1.2.0)"
+        required: true
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    environment: production
+    concurrency: production
+    steps:
+      - name: SSH setup
+        run: |
+          install -m 700 -d ~/.ssh
+          echo "${{ secrets.EC2_SSH_KEY }}" > ~/.ssh/id_ec2 && chmod 600 ~/.ssh/id_ec2
+          echo "${{ secrets.EC2_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+      - name: Deploy ${{ inputs.tag }}
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          [[ "$TAG" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "invalid tag"; exit 1; }
+          image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/curriculens-app:$TAG"
+          echo "$TOKEN" | ssh -i ~/.ssh/id_ec2 "ubuntu@${{ secrets.EC2_HOST }}" \
+            "sudo docker login ghcr.io -u '${{ github.actor }}' --password-stdin >/dev/null \
+             && bash curriculens/deploy/aws/deploy.sh '$image'"

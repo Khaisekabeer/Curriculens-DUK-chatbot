@@ -29,7 +29,9 @@ services:
   app:
     build:
       context: ../..
-    image: curriculens-app:latest
+    # CI/CD sets APP_IMAGE to an immutable registry tag
+    # (ghcr.io/<owner>/curriculens-app:sha-<commit>); setup.sh builds locally.
+    image: ${APP_IMAGE:-curriculens-app:latest}
     command: ["uvicorn", "duk_tutor.api:app", "--host", "0.0.0.0", "--port", "8000",
               "--proxy-headers", "--forwarded-allow-ips", "*"]
     environment:
