@@ -702,3 +702,9 @@ Is "used by real users" good enough? Make the CurricuLens bullets shorter.
 
 ### 🤖 Assistant (Claude Code)
 Yes, if non-test users exist; suggested "used by DUK students" wording. Tightened the Elip CurricuLens entry to 4 short bullets, with LaTeX versions for the arrow and % symbols.
+
+### 🧑 User (2026-11-27)
+GitHub Actions isn't live yet; let's do it.
+
+### 🤖 Assistant (Claude Code)
+Found the pipeline already written (.github/workflows/pipeline.yml: pytest → build image to GHCR tagged sha-<commit> → SSH deploy via deploy/aws/deploy.sh with health check and auto-rollback; rollback.yml for manual rollback) but never run: no GitHub remote and gh not logged in. Checked: 36 tests pass, no secrets in pending changes (.env files ignored), GHCR container storage currently free incl. private images, live site healthy (2,886 chunks). Committed the pending work in two commits (6db870b crawler + SoCSE/SoDHLA PDFs, f4cc553 production features). Waiting on the user to run `gh auth login` before creating the private repo, pushing and setting the EC2 secrets.
