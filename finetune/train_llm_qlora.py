@@ -94,6 +94,8 @@ def main() -> None:
     ap.add_argument("--grad-accum", type=int, default=8)
     ap.add_argument("--max-steps", type=int, default=-1, help="e.g. 5 for a smoke test")
     ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--distilled", action="store_true",
+                    help="Include verified live Teacher turns from data/finetune/distilled_qa.jsonl")
     args = ap.parse_args()
 
     import torch
@@ -115,8 +117,15 @@ def main() -> None:
 
     settings = get_settings()
     chunks = read_jsonl(settings.data_dir / "chunks.jsonl")
-    train_rows = read_jsonl(DATA / "train.jsonl")[: args.limit]
-    test_rows = read_jsonl(DATA / "test.jsonl")[:100]
+    train_rows = read_jsonl(DATA / "train.jsonl") if (DATA / "train.jsonl").exists() else []
+    if args.distilled and (DATA / "distilled_qa.jsonl").exists():
+        distilled = [r for r in read_jsonl(DATA / "distilled_qa.jsonl") if r.get("chunk_id")]
+        print(f"Loaded {len(distilled)} verified Teacher distillation examples")
+        train_rows = distilled + train_rows
+    if not train_rows:
+        sys.exit("No training data found. Run finetune/generate_dataset.py or finetune/export_distilled.py first.")
+    train_rows = train_rows[: args.limit]
+    test_rows = read_jsonl(DATA / "test.jsonl")[:100] if (DATA / "test.jsonl").exists() else train_rows[:20]
     train_ds = Dataset.from_list(build_examples(train_rows, chunks))
     eval_ds = Dataset.from_list(build_examples(test_rows, chunks, seed=7))
     print(f"train examples: {len(train_ds)} · eval examples: {len(eval_ds)}")

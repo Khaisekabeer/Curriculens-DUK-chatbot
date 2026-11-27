@@ -35,6 +35,11 @@ services:
     command: ["uvicorn", "duk_tutor.api:app", "--host", "0.0.0.0", "--port", "8000",
               "--proxy-headers", "--forwarded-allow-ips", "*"]
     environment:
+      DUK_LLM_PROVIDER: ${DUK_LLM_PROVIDER:-auto}
+      DUK_CASCADE_MODE: ${DUK_CASCADE_MODE:-false}
+      DUK_GEMINI_API_KEY: ${DUK_GEMINI_API_KEY:-}
+      DUK_GEMINI_MODEL: ${DUK_GEMINI_MODEL:-gemini-3.1-flash-lite-preview}
+      DUK_GEMINI_MAX_TOKENS: ${DUK_GEMINI_MAX_TOKENS:-2048}
       DUK_OLLAMA_HOST: http://ollama:11434
       DUK_LLM_MODEL: ${DUK_LLM_MODEL:-llama3.2:latest}
       DUK_TOP_K: ${DUK_TOP_K:-4}
@@ -42,6 +47,8 @@ services:
       DUK_RATE_LIMIT_PER_MINUTE: ${DUK_RATE_LIMIT_PER_MINUTE:-10}
       DUK_CORS_ORIGINS: "[]"
       DUK_EMBED_BATCH_SIZE: "32"
+      DUK_DB_PATH: /app/data/curriculens.db
+      DUK_COOKIE_SECURE: ${DUK_COOKIE_SECURE:-false}
     volumes:
       - ../../data:/app/data
       - ../../evals/reports:/app/evals/reports

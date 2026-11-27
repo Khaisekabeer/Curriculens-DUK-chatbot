@@ -29,6 +29,7 @@ class Settings(BaseSettings):
     chroma_dir: Path = Path("data/vectordb")
     bm25_path: Path = Path("data/bm25_index.pkl")
     chat_log_dir: Path = Path("data/chat_logs")
+    db_path: Path = Path("data/curriculens.db")
     collection_name: str = "duk_syllabus_v2"
 
     # ---- Chunking ----
@@ -43,10 +44,20 @@ class Settings(BaseSettings):
     cross_encoder_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
     embed_batch_size: int = 8        # small = low RAM; raise to 32-64 on a big machine
 
-    # ---- LLM (Ollama) ----
+    # ---- LLM (Gemini API + Ollama fallback + Teacher-Student Flywheel) ----
+    # "auto" uses Gemini when DUK_GEMINI_API_KEY is set, otherwise Ollama.
+    # Set DUK_CASCADE_MODE=true to route simple turns (smalltalk / quick credit lookups)
+    # to the local quantized Student LLM while deep/complex turns go to the Gemini Teacher.
+    llm_provider: str = "auto"
+    cascade_mode: bool = False
+    verify_min_score: float = 0.78
+    gemini_api_key: str = ""
+    gemini_model: str = "gemini-3.1-flash-lite-preview"
+    gemini_fallback_model: str = "gemini-3-flash-preview"
+    gemini_max_tokens: int = 2048
     ollama_host: str = "http://localhost:11434"
     llm_model: str = "llama3.2:latest"
-    temperature: float = 0.3
+    temperature: float = 0.35
     # Context window. KV-cache memory grows linearly with it: 8192 made the
     # 3B model fail to load on a 4 GB GTX 1650. Prompt budget at 4096:
     # rules ~350 + 6 sources ~2,500 + trimmed history ~600 + answer.
@@ -60,7 +71,10 @@ class Settings(BaseSettings):
     llm_threads: int = 0
     # History: 6 messages × 400 chars ≈ the same prompt budget as the old
     # 4 × 600, but remembers one more full exchange (student messages are short).
-    history_chars: int = 400         # each history message is trimmed to this
+    history_chars: int = 400         # older history messages are trimmed to this
+    # Keep the immediately preceding assistant turn much fuller so follow-ups like
+    # "teach me each of it" or "explain point 3" always see the full list just shown.
+    last_assistant_chars: int = 1600
     rewrite_followups: bool = True   # resolve follow-up questions using history
     # False: follow-ups are searched as "<topic question> <follow-up>" — no LLM
     # call. True: an extra LLM call rewrites them (measured 5-13 s on 2 vCPU).
@@ -83,13 +97,23 @@ class Settings(BaseSettings):
     # (measured: in-scope ≥ -2.85, off-topic ≤ -8). See tutor.is_confident.
     min_rerank_score: float = -6.0
 
-    # ---- API ----
+    # ---- API & Auth ----
     # Browser origins allowed to call the API from OTHER sites. The bundled UI is
     # served from the same origin, so a public server can use [] (env: DUK_CORS_ORIGINS='[]').
     cors_origins: list[str] = ["*"]
     # Max chat requests per client IP per minute. 0 = no limit (fine on your laptop;
     # set it on a public server so one visitor or bot can't hog a slow CPU LLM).
     rate_limit_per_minute: int = 0
+    # Session lifetime and cookie flags (set DUK_COOKIE_SECURE=true behind HTTPS).
+    session_ttl_days: int = 30
+    cookie_secure: bool = False
+    # Timeout for Ollama HTTP calls (seconds).
+    llm_timeout_s: float = 120.0
+    # Two-tier retrieval cache (exact normalized + cosine semantic cache).
+    cache_max_entries: int = 256
+    semantic_cache_threshold: float = 0.96
+    # MMR trade-off (1.0 = pure relevance, 0.0 = pure diversity).
+    mmr_lambda: float = 0.72
 
 
 @lru_cache

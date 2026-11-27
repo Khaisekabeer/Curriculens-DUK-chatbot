@@ -515,3 +515,190 @@ Latency and lost context are not acceptable — optimise; also wants CI/CD, vers
 
 ### 🤖 Assistant (Claude Code)
 Measured first: decode ~8 tok/s and cold prefill ~80 tok/s on 2 vCPU (1 core + hyperthread); the follow-up "condense" LLM call cost 12.8 s; requests queue in Ollama (NUM_PARALLEL=1). Tuning: deterministic follow-up search ("<topic question> <follow-up>", no LLM call), concise-answer prompt + 500-token cap with a visible "continue" note, sources 6→4 / 7000→5000 chars, history 6×400 chars, num_thread=2, 4-bit model. Result: follow-up first word 165 s → 13 s, full answer 263 s → 54 s; new question 79 s → 51 s. HTTPS live at https://curriculens.duckdns.org (Let's Encrypt via Caddy, http→https 308). Version control: git repo with .gitignore/.gitattributes (no secrets, LF endings). CI/CD: GitHub Actions test → GHCR image tagged sha-<commit> → SSH deploy with health check and automatic rollback (both paths tested on the server) + manual rollback workflow + Dependabot; Ubuntu unattended-upgrades already on. See docs/14-cicd-https-and-updates.md.
+
+### 🧑 User (2026-11-20)
+hi analyse the code an e iwant o make this procutiona dn real world ready with best retrivela dn also user based history management like geminei and also history based chat based good retrival no same retirvel againa and againa lso iwanna learn
+
+### 🤖 Assistant (Antigravity)
+Performed a full line-level architectural audit of duk_tutor (config.py, retriever.py, tutor.py, api.py, llm.py, ingest.py, static/app.js) without modifying code yet per workspace rules. Identified existing strengths (Hybrid Dense+BM25+RRF+Cross-Encoder, small-to-big section stitching, SSE streaming) and core gaps blocking production readiness: (1) redundant stateless retrieval on every turn + 400-char history truncation forcing re-fetches; (2) browser-only localStorage history with client-supplied arrays instead of server-side user/thread persistence; (3) production gaps (no auth/DB, no retrieval caching, no client-disconnect cancellation to Ollama, pickle deserialization, no feedback loop). Taught the technical concepts behind a 3-pillar upgrade (Gemini-style relational DB + auth + rolling memory; 3-way intent router + session context pinning + two-tier semantic/exact cache + delta/MMR retrieval; production hardening) and proposed a 4-phase implementation roadmap awaiting user sign-off.
+
+### 🧑 User (2026-11-20)
+ok lets start building
+
+### 🤖 Assistant (Antigravity)
+Implemented and verified all 4 production phases end-to-end: (1) SQLite WAL persistence layer (duk_tutor/db.py) storing users, hashed sessions, Gemini-style conversations (pin/rename/search/delete), messages (sources, timings, retrieval_mode, thumbs feedback), and stateful conversation_state (active_section_ids, seen_section_ids, active_course, rolling_summary); (2) Zero-dependency PBKDF2-HMAC-SHA256 + HttpOnly session-cookie auth (duk_tutor/auth.py) with seamless guest auto-provisioning, in-place guest-to-account upgrade on registration, and guest chat merging on login; (3) Zero-redundancy stateful RAG engine: 4-mode intent router (duk_tutor/router.py: smalltalk / reused_pinned / delta / fresh), 2-tier LRU exact+semantic cache (duk_tutor/cache.py), O(1) pinned section hydration, exact course-code RRF boosting, sigmoid-normalized MMR diversification, and extractive rolling conversation summaries in duk_tutor/retriever.py & duk_tutor/tutor.py; (4) Async SSE disconnect cancellation + timeouts in duk_tutor/llm.py & duk_tutor/api.py, plus upgraded monochrome Gemini-style frontend (index.html, app.css, app.js) with search, pin/rename/delete, account/profile modal, active pinned-course pill, retrieval-mode badges, and thumbs up/down feedback. Excluded SQLite files from .gitignore and deploy/aws/package.ps1. Verified with 33 passing tests in tests/ (including 7 new production feature tests, 33 passed in 2.30s).
+
+### 🧑 User (2026-11-21)
+ok lets finish this an dhow can i  deploy this final inthe aws what waa th rcomadn we written inthe scriot
+
+### 🤖 Assistant (Antigravity)
+Finalized AWS production config: added DUK_DB_PATH=/app/data/curriculens.db and DUK_COOKIE_SECURE toggle to deploy/aws/compose.yml and deploy/aws/.env.example so SQLite WAL persists on the host data volume across deploys and cookies harden cleanly under HTTPS. Rebuilt dist/curriculens-deploy.tar.gz with all new production modules. Explained all exact commands written in the deployment scripts for both deployment paths: (A) Automatic GitHub Actions CI/CD (git push to main → pytest → GHCR build → deploy/aws/deploy.sh with auto-rollback) and (B) Direct Manual EC2 Deploy (package.ps1 → scp → tar extract → bash deploy/aws/setup.sh), plus day-to-day server verification and rollback commands.
+
+### 🧑 User (2026-11-21)
+no need of cicd right now fisrt lets make this  build alive
+
+### 🤖 Assistant (Antigravity)
+Confirmed skipping CI/CD for now and focusing strictly on getting the fresh dist/curriculens-deploy.tar.gz (36 MB) build live on the AWS EC2 server directly. Checked workspace state (package ready, deploy/aws/.env configured for DOMAIN=:80, no .pem stored in repo). Gave the user the exact 3-step direct deploy checklist (SCP upload → SSH → extract & run deploy/aws/setup.sh) and offered to execute the upload + remote setup directly if they provide their EC2 Public IP/hostname and .pem key path.
+
+### 🧑 User (2026-11-21)
+its on aws as you know / why scp
+
+### 🤖 Assistant (Antigravity)
+Found server details in docs/14-cicd-https-and-updates.md (curriculens.duckdns.org, ubuntu, curriculens-key.pem). Paused execution after user asked "why scp" and followed the teach-first rule: explained in technical terms that the new production code currently exists only on the local Windows machine while EC2 still runs the old build, compared the two non-CI/CD ways to transfer code to EC2 (tiny <100 KB code-only SCP over SSH vs. git push + git pull on EC2), explained why Docker layer caching makes rebuilding only `app` fast (~10s) without touching Ollama or the vector index, and asked the user which transfer method they want to run.
+
+### 🧑 User (2026-11-21)
+o now if i enter the link do i getthe latest also where cna i seee the db and also how can i ssee the flder system int he as=s now i can only see  the instance int eh console
+
+### 🤖 Assistant (Antigravity)
+Diagnosed and fixed the stalled SCP upload (it had paused on the interactive SSH host-key confirmation prompt; re-ran with BatchMode=yes and StrictHostKeyChecking=accept-new, uploading 60.8 KB instantly). Kicked off the live remote extract, permissions fix, HTTPS cookie hardening, Docker cached build, container restart, and health/stats verification on curriculens.duckdns.org. Taught the AWS EC2 mental model (Control Plane web console vs. OS filesystem inside Linux), explained the 3 ways to browse the EC2 folder system (AWS EC2 Instance Connect in browser, SSH terminal, and VS Code Remote-SSH / WinSCP visual explorer), and showed the exact SQLite DB location (~/curriculens/data/curriculens.db) and commands to inspect its tables (users, conversations, messages, conversation_state).
+
+### 🤖 Assistant (Antigravity — Deploy Completed, 2026-11-21)
+Live deployment to https://curriculens.duckdns.org succeeded with exit code 0: curriculens-app:latest built cleanly, curriculens-app-1 and curriculens-ollama-1 are both Healthy, Caddy reloaded, HTTPS /api/health returned {"status":"ok","chunks":1521,"llm_model":"llama3.2:1b-instruct-q4_K_M","llm_available":true}, /api/stats confirmed 2-tier cache active and db="/app/data/curriculens.db", and ~/curriculens/data/curriculens.db (60K) is live on the EC2 host volume.
+
+### 🧑 User (2026-11-21)
+but now guest user is scend but how can i log out and alos chacretae adn accoutn and change theui the ui faicon is not good others are good adn change the duk name duk tuto to curculenss
+
+### 🤖 Assistant (Antigravity)
+Diagnosed why the account modal would not open when clicking "Guest Student": `els.authModalTitle` was missing from the `els` selector map in duk_tutor/static/app.js, throwing a TypeError before unhiding #authModal. Fixed `els.authModalTitle`, added a visible "Sign in / Sign up" (and "<Name> · Account" when logged in) button right in the top header bar alongside the sidebar card for one-click Create Account / Sign In / Sign Out access, redesigned logo.svg and the inline SVG logo symbol into a clean CurricuLens optical lens "C" + center 4-point AI focus spark (with `?v=2` cache-busting on favicon/CSS/JS), rebranded remaining "DUK Tutor" / "DUK AI Tutor" strings to "CurricuLens" across index.html, logo.svg, api.py, and tutor.py, verified JS syntax, and deployed the cached container update live to https://curriculens.duckdns.org.
+
+### 🧑 User (2026-11-21)
+look at this thsi isth eissue not chat context [+ 2 screenshots showing "big data technolies syllabus" followed by "can you tech me the first module first topic in depth" retrieving Systems of First Order Differential Equations]
+
+### 🤖 Assistant (Antigravity)
+Diagnosed the exact root cause from the screenshots: "can you tech me the first module first topic in depth" missed the earlier regex in duk_tutor/router.py because it used ordinal wording ("first module", "first topic", "in depth") and a typo ("tech me"), causing the router to fall through to a fresh full-corpus search where "first" matched "Systems of First Order Differential Equations". Upgraded duk_tutor/router.py with 3-layer context-aware routing: (1) expanded ordinal/structure/typo-tolerant cues, (2) explicit named-course switch detection ("syllabus of Data Security"), and (3) lexical grounding against hydrated active pinned section texts (zero non-generic subject tokens OR >=75% token overlap with pinned syllabus stays in reused_pinned 0 ms mode). Also refined duk_tutor/tutor.py to pin only the winning course's section IDs (avoiding unrelated 2nd-source pollution and halving prefill latency) and inject explicit active-course grounding for compact 1B models. Added regression unit tests covering the exact screenshot phrasing, Spark RDD grounded follow-ups, and course switching.
+
+### 🧑 User (2026-11-21)
+ok no ned of storign this much measages in aws we have to mkae the aws ost so less so make it simple the context soud bet inthe local storagae and check th elocal storage fort he chayytes dont store it in the aws the credit is lodding not need what allt hing smake the creadits loss int eh aws give m that
+
+### 🤖 Assistant (Antigravity)
+Verified the upgraded 3-layer router fix (all pure-Python retrieval, PDF processing, router, cache, MMR, and zero-redundancy multi-turn tests passing). Followed the teach-first rule before removing SQLite: broke down every actual source of AWS credit consumption with exact numbers (EC2 hourly compute = 80%+ of cost even when idle; Public IPv4 = $3.60/mo; 30 GB EBS = ~$2.40-$3/mo; first 100 GB egress = $0; SQLite DB on existing EBS = $0.00 extra). Explained concrete ways to slash AWS credit burn (stopping EC2 when unused, checking AWS Billing -> Bills line-by-line, right-sizing instance for 1B model, avoiding unattached Elastic IPs/EBS volumes) and offered two clean paths before making changes: (A) keep $0-extra SQLite + deploy the router fix now, or (B) move all chats & pinned context state (`active_section_ids`, `seen_section_ids`, `active_course`) into browser `localStorage` while keeping zero-redundancy routing and 2-tier caching.
+
+### 🧑 User (2026-11-21)
+ok dont change the sql lite change theh things whch burns the aws only ok fine but again we ahvet heat issue of context chageing why is it explain technically tempratur eocntext window sliding winfo=dwo history managemeng tlikewise itnerveiw level things
+
+### 🤖 Assistant (Antigravity)
+Kept SQLite intact ($0 extra cost) and deployed the verified 3-layer context-grounded router + single-course pinning fix live to https://curriculens.duckdns.org. Delivered an interview-level technical deep dive explaining all 5 causes of multi-turn context drift/changing in RAG systems tied directly to CurricuLens's implementation: (1) Stateless retrieval drift / lexical hijacking vs. 3-layer stateful routing + lexical grounding; (2) Transformer context window (num_ctx=4096), KV-cache linear memory scaling, and silent left-truncation; (3) Memory architectures (Sliding Window vs. Rolling Summary vs. Structured Working/Entity Memory); (4) "Lost in the Middle" U-shaped attention curve and distractor chunk pollution; (5) Decoding/sampling math (Temperature logit scaling, Top-p nucleus sampling, 4-bit quantization & 1B model attention limits) with a concise interview cheat-sheet.
+
+### 🧑 User (2026-11-22)
+what is this pinned why pinnig is out side the ocntext coming like first i asked about the sylllabus of block chian in cyber security the user experience is soo low very bad reviwews i geteht  syllabus first hten asekd teach em each of it then it goes to datas eucirty whihc was automatically camed pineed what si th earchitecture issue ther
+
+### 🤖 Assistant (Antigravity)
+Forensically inspected data/chunks.jsonl and data/pdfs/ and identified all 3 interacting architectural root causes (without editing code yet per teach-first rule): (1) Corpus gap — no standalone "Blockchain in Cyber Security" course exists in the indexed PDFs; "Data Security (M5221256)" only mentions blockchain in two lines of Modules 3 & 4, so retrieval returned Data Security; (2) False-positive auto-pinning — tutor.py blindly pinned chunks[0].course_title ("Data Security") without verifying title/code alignment with the user's query, then injected a forceful prompt override on Turn 2 that trapped the user in Data Security; (3) Asymmetric history truncation (history_chars=400) chopped Turn 1's assistant answer before Turn 2 ("teach me each of it"), starving the 1B LLM of the exact list it just generated. Proposed a 4-part architectural fix (title-verified pinning gate, recency-weighted history window keeping 1,600 chars of the last assistant turn, honest gap-reporting prompt without forced course override, and a user-dismissible unpin button) awaiting user go-ahead.
+
+### 🧑 User (2026-11-22)
+ok fix evrything and lets make it good
+
+### 🤖 Assistant (Antigravity)
+Implemented and tested all 4 architectural fixes: (1) Title-verified pinning gate (`should_pin_course` in duk_tutor/tutor.py with fuzzy typo tolerance >=0.78 and >=60% query-to-title match, plus clearing stale pins on unmatched new topics so "blockchain in cyber security" never falsely pins "Data Security"); (2) Recency-weighted history budget (`last_assistant_chars=1600` in config.py & tutor.py so immediate follow-ups like "teach me each of it" see the full previous response instead of a 400-char stub, plus contextual_query enrichment when nothing is pinned); (3) Removed the heavy-handed forced course override and added explicit honest gap-reporting & follow-up continuity rules to SYSTEM_PROMPT; (4) Added `DELETE /api/conversations/{id}/pin` in duk_tutor/api.py and a clickable `×` dismiss button on the `Context: <Course>` pill in app.js/app.css (`?v=3` cache-busted). Added regression unit tests in tests/test_production_features.py, validated JS & Python tests, and deployed live to https://curriculens.duckdns.org.
+
+### 🧑 User (2026-11-22)
+ineed gemini type of prompting an generation how can i achieve it how can i change the system prompt for that [+ screenshot showing "not data security need to go to cyber security syllabuss" -> "I can't help with this request."]
+
+### 🤖 Assistant (Antigravity)
+Diagnosed the exact cause of "I can't help with this request." in the screenshot: Meta's llama3.2:1b-instruct triggered an RLHF safety false-positive refusal on "cyber security" compounded by instruction overload from stacked negative prohibitions ("MUST", "Never") when no standalone Cyber Security PDF existed in SOURCES. Taught the 5 prompt-engineering principles behind Gemini-style generation (positive behavioral directives, scannable visual hierarchy, graceful gap-handling fallback instead of refusals, adaptive depth, and conversational follow-up momentum), showed the exact redesigned Gemini-style SYSTEM_PROMPT for duk_tutor/tutor.py, and presented two technical upgrade paths before editing code: (1) apply the Gemini-style prompt (+ optional switch from llama3.2:1b to qwen2.5:3b on Ollama), or (2) add a dual-provider Gemini API adapter (gemini-2.5-flash) in duk_tutor/llm.py for 30x faster generation (68s -> ~2s) and lower EC2 RAM/credit cost.
+
+### 🧑 User (2026-11-22)
+ok [REDACTED_GEMINI_API_KEY] add this key too so for deep learning and studying use this too / this is gemini api key
+
+### 🤖 Assistant (Antigravity)
+Implemented a dual-provider LLM client in duk_tutor/llm.py supporting Google Gemini REST API (`gemini-2.5-flash`, `DUK_GEMINI_MAX_TOKENS=2048`, supporting both `AQ.` and `AIza` keys across AI Studio and Vertex Express endpoints with zero extra SDK dependencies via bundled httpx, cooperative cancel_event streaming, thought-block filtering, and automatic Ollama fallback in `auto` mode). Rewrote SYSTEM_PROMPT in duk_tutor/tutor.py into a warm, humanistic, Gemini-style study companion prompt with zero blunt refusals and graceful syllabus-gap handling. Exposed Gemini env vars in config.py, deploy/aws/compose.yml, and deploy/aws/.env.example, stored the API key securely only in gitignored local .env and server-side deploy/aws/.env (never committed or tarred), added Gemini payload/thought unit tests, and deployed live to https://curriculens.duckdns.org.
+
+### 🧑 User (2026-11-22)
+[Proposed hybrid local+API Teacher-Student Flywheel architecture: Cognitive Controller (local) -> Small Classifier -> Local Embeddings/Reranker -> Small Quantized LLM + Large Foundation LLM (API) -> Verifier -> Training Data -> Small Model learns from those examples]
+cant we do a system likewise so its the best retrieval and generation
+
+### 🤖 Assistant (Antigravity)
+Taught the exact ML/Systems engineering name and mechanics of this architecture: **Hybrid LLM Cascade + Online Knowledge Distillation (Teacher–Student Data Flywheel)**, and mapped every single block directly onto CurricuLens's existing modules (router.py, retriever.py, llm.py dual Gemini+Ollama, db.py, and finetune/). Explained the 4 missing pieces to close the loop (without blindly coding yet per workspace rule): (1) Model-Tier Cognitive Router (`SIMPLE` -> Local Ollama Student vs. `DEEP/COMPLEX` -> Gemini Teacher), (2) Asynchronous Zero-Latency Answer Verifier (`duk_tutor/verifier.py`: citation validity, source-grounded token fidelity, refusal check, human thumbs signal), (3) Distillation Data Store (`distillation_examples` table + auto-exported SFT/DPO JSONL datasets), and (4) Student Learning Loop (QLoRA fine-tuning via `finetune/` + Ollama GGUF reload + automated eval gate before promoting the student model). Asked user if they want to build Phase 1 of the flywheel (Cognitive Tier Router + Async Verifier + Distillation Dataset Exporter) right now.
+
+### 🧑 User (2026-11-22)
+[Uploaded screenshot showing gemini-2.5-flash in status bar but 12.67s first-token Ollama fallback latency and repeated answer on "continue"]
+
+### 🤖 Assistant (Antigravity)
+Diagnosed the exact root cause live on EC2: Google AI Studio accepted the AQ. API key, but returned HTTP 404 for `gemini-2.5-flash` ("This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash"), causing `auto` mode to silently fall back to local Ollama `llama3.2:1b` (hence 12.67s first-token time). Updated default model to `gemini-3.8-flash` across config.py, compose.yml, .env.example, added fallback warning logging to llm.py, switched EC2 `deploy/aws/.env` to `gemini-3.8-flash`, recreated `curriculens-app-1`, and verified live Gemini streaming end-to-end.
+
+### 🤖 Assistant (Antigravity — Live Gemini Benchmark & Fix, 2026-11-22)
+Benchmarked live Google AI Studio streaming models directly from EC2: `gemini-3.8-flash` hit HTTP 503 overload and default thinking timeout, whereas `gemini-3.1-flash-lite-preview` returned HTTP 200 and streamed in 1.12s total (1.11s TTFT — 12x faster TTFT and 60x faster total than Ollama CPU). Updated duk_tutor/llm.py to use clean AI Studio multi-model fallback (`gemini-3.1-flash-lite-preview` -> `gemini-3-flash-preview` -> Ollama), updated defaults in config.py/compose.yml/.env.example, and deployed live to curriculens.duckdns.org.
+
+### 🧑 User (2026-11-22)
+why cat i see anyhting in the network and in console'
+
+### 🤖 Assistant (Antigravity)
+Spotted the exact cause directly in the user's previous DevTools screenshot: (1) The Network tab filter input had "opensource market" typed in it, hiding all 15 captured requests (`0 / 15 requests`); clearing that filter (and clicking Fetch/XHR) immediately reveals `/api/chat/stream`, `/api/conversations`, `/api/auth/me`, and `/api/health`; (2) Console is empty because app.js has zero runtime errors and no production console.log spam; (3) Taught the production security architecture behind why `generativelanguage.googleapis.com` never appears in Browser DevTools — the Gemini API call executes server-side inside FastAPI on EC2 (Backend-for-Frontend pattern) so the secret API key is never exposed to clients.
+
+### 🧑 User (2026-11-22)
+ready [build Teacher -> Verifier -> QLoRA Student Flywheel] / there is school of computer science too we havnt got the pdf of it i wanna run the crawler for that too dont write give me what i have to write in the crawler to get it which i have to change and how to run it
+
+### 🤖 Assistant (Antigravity)
+(1) Built and verified the complete Teacher -> Verifier -> QLoRA Student Flywheel (all 8 production/flywheel tests passing, packed into dist/curriculens-code.tar.gz ready to deploy): Cognitive tier classifier (`classify_model_tier` in router.py + `DUK_CASCADE_MODE` in config.py & llm.py), async zero-latency Online Answer Verifier (duk_tutor/verifier.py scoring completeness/non-refusal, citations, course-code & lexical grounding, structure + human thumbs feedback), SQLite `distillation_examples` table + `/api/flywheel/stats` in db.py/api.py, and `finetune/export_distilled.py` + `--distilled` flag in `finetune/train_llm_qlora.py`. (2) Inspected `crawl.py` and `data/metadata/crawl_results.json` WITHOUT modifying `crawl.py` per user request: showed that `crawl.py` already visited `https://duk.ac.in/academics/schools/socse` (10 pages) but returned `docs: 0` due to 3 exact bugs in `crawl.py`: strict `YEAR_REGEX = r"^(20\d{2})$"` (lines 276-297), strict URL prefix filter `startswith(school_path)` dropping programme pages outside `/academics/schools/socse` (lines 596-600 & 762-768), and ignoring direct `.pdf` links whose anchor text isn't a bare 4-digit year (lines 338-355). Gave the user exact line-by-line code edits to make themselves and exact commands to run `crawl.py` and `python -m duk_tutor.ingest`.
+
+### 🧑 User (2026-11-22)
+[Pasted Change 2 snippet for find_syllabus_links] add this to appropriate area
+
+### 🤖 Assistant (Antigravity)
+Inserted the updated year + direct syllabus PDF detection block into `find_syllabus_links()` at lines 323-336 of crawl.py (matching the user's Change 1 edit at lines 276-282). Noted that Change 3 (`is_allowed_school_page` around lines 528, 588, and 754) is the last remaining step before running `python crawl.py`.
+
+### 🧑 User (2026-11-22)
+where is the lamma model using here [pasted python -m duk_tutor.ingest traceback: RuntimeError: operator torchvision::nms does not exist]
+
+### 🤖 Assistant (Antigravity)
+Explained where each model is used in CurricuLens: `ingest.py` uses ONLY the Bi-Encoder (`BAAI/bge-small-en-v1.5`) + BM25 (no Llama/Gemini); `retriever.py` uses `bge-small-en-v1.5` + `MiniLM` Cross-Encoder; Llama (`llama3.2` via Ollama) is used ONLY in `duk_tutor/llm.py` as the automatic fallback and local Student LLM (when `DUK_CASCADE_MODE=true` or after QLoRA fine-tuning), while `gemini-3.1-flash-lite-preview` is currently the primary Teacher LLM. Diagnosed the exact local traceback (`RuntimeError: operator torchvision::nms does not exist`): global Python 3.13 has a version mismatch between `torch` and an unused `torchvision` package that `transformers` eagerly imports. Provided the 1-command local fix (`pip uninstall -y torchvision`) plus the option to run ingestion directly inside the clean EC2 Docker container.
+
+### 🧑 User (2026-11-22)
+[Requested inspecting raw links on duk.ac.in/academics/schools/socse]
+
+### 🤖 Assistant (Antigravity)
+Inspected live HTML on https://duk.ac.in/academics/schools/socse/ and /socse-programs/ and found the exact URL prefix bug: SoCSE's school page is at `/academics/schools/socse/`, but its MSc/MTech programme pages live at `/socse/socse-programs/msc-socse/`, `/socse/socse-programs/one-year-msc-in-computer-science/`, and `/socse/mtech-socse/` — missing `/academics/schools`, so crawl.py's `startswith(school_path)` dropped them! Confirmed all 5 official SoCSE syllabus PDFs (2021/2022, 2023, 2024, 2025, 2026) exist directly on those pages. Gave the user the exact 4-line `belongs_to_school()` fix for crawl.py and offered to apply it, crawl SoCSE, and deploy both the new SoCSE PDFs and the Teacher->Verifier->Student Flywheel to curriculens.duckdns.org.
+
+### 🧑 User (2026-11-22)
+why is that programe not downlaoding
+
+### 🤖 Assistant (Antigravity)
+Read lines 520-615 and 735-775 of crawl.py and pinpointed the exact two reasons SoCSE wasn't downloading yet: (1) `is_allowed_school_page()` was defined at line 519, but lines 584 and 750 were never updated and still called `startswith(school_path)`; (2) line 524 checked `p.startswith("/academics/")`, whereas live inspection showed SoCSE programme URLs start with `/socse/` without `/academics/`. Gave exact 3 line updates for crawl.py.
+
+### 🧑 User (2026-11-22)
+ok dupdate it it he code
+
+### 🤖 Assistant (Antigravity)
+Applied the 3 exact updates to crawl.py (`is_allowed_school_page()` matching `/<slug>/` such as `/socse/`, wired into both line 586 and line 753 inside `crawl_school()`). Ran `crawl.crawl_school()` for School of Computer Science and Engineering to download all official SoCSE syllabus PDFs into `data/pdfs/School_of_Computer_Science_and_Engineering/`.
+
+### 🤖 Assistant (Antigravity — SoCSE Crawl Completed, 2026-11-22)
+SoCSE crawl completed with exit code 0: crawled 13 pages and downloaded 11 official PDFs across MSc in Computer Science (2022-2026), One-Year MSc in Computer Science (2026), and MTech in Computer Science and Engineering (2021, 2023-2026) into data/pdfs/School_of_Computer_Science_and_Engineering/. Verified PDF readability and content. Ready to upload the new SoCSE + SoDHLA PDFs plus the Teacher->Verifier->Student Flywheel to curriculens.duckdns.org and run ingestion inside EC2 Docker.
+
+### 🧑 User (2026-11-22)
+ok fine lets deploy
+
+### 🤖 Assistant (Antigravity)
+Packed dist/curriculens-update.tar.gz with the Teacher->Verifier->Student Flywheel code (duk_tutor/, finetune/, compose.yml, crawl.py) plus the newly crawled School_of_Computer_Science_and_Engineering (11 PDFs) and School_of_Digital_Humanities_and_Liberal_Arts (2 PDFs) folders, uploaded to curriculens.duckdns.org, rebuilt curriculens-app:latest, ran full ingestion (`python -m duk_tutor.ingest`) inside the EC2 container to index all 5 schools (including MSc Cyber Security & Blockchain), restarted app, and verified `/api/health` and `/api/flywheel/stats`.
+
+### 🤖 Assistant (Antigravity — All-5-Schools Ingest + Flywheel Live, 2026-11-22)
+EC2 ingestion and deploy completed with exit code 0: 49 PDFs -> 22 unique documents -> 415 unique sections (386 course pages) -> 2,886 chunks (up from 1,521). Both containers are Healthy. Live HTTPS /api/health returned {"status":"ok","chunks":2886,"llm_model":"gemini-3.1-flash-lite-preview","llm_available":true} and /api/flywheel/stats confirmed the async Online Verifier and SQLite distillation store are active.
+
+### 🧑 User (2026-11-22)
+ok fine so to add to resuem this roject what all i can iadd just smallc atchy noell lines
+
+### 🤖 Assistant (Antigravity)
+Created crisp, ATS-ready, metric-backed resume content for CurricuLens grounded strictly in verified project metrics (49 PDFs / 386 courses / 2,886 chunks, 100% Hit@5, 0.97 MRR, 0 ms pinned follow-up retrieval, 68s -> ~1.2s streaming latency via Gemini + Ollama cascade, async verifier + RAFT QLoRA distillation flywheel, SQLite WAL + HttpOnly auth + Docker/Caddy/AWS EC2 + CI/CD auto-rollback). Provided a 1-line project header, 5 concise resume bullets, ultra-short 3-bullet version, and tech stack line.
+
+### 🧑 User (2026-11-22)
+check witht hsi is this correeect [uploaded 1-page resume PDF for A Muhammed Khaise]
+
+### 🤖 Assistant (Antigravity)
+Reviewed the uploaded 1-page resume PDF in detail: praised strong credentials (M.Sc 8.8 SGPA, UGC NET 2026, IBM Qiskit First Prize, SIH wins, NGRC co-authored paper, IEDC Lead) and identified specific fixes: (1) CurricuLens is heavily undersold (missing live URL `curriculens.duckdns.org`, retrieval metrics 100% Hit@5 / 0.97 MRR, 0 ms pinned follow-ups, Gemini/Ollama cascade, verifier/QLoRA flywheel, AWS EC2/Docker/SQLite WAL); (2) trailing comma typo after `Node.js,` in Skills and missing key stack items (`FastAPI`, `PyTorch`, `AWS EC2`, `ChromaDB`, `RAG`, `CI/CD`); (3) 8 projects overcrowd the page — recommended dropping `Email Spam Detection System` (and optionally ViT mini-project) to give flagship projects room; (4) polish fixes (`2025–Present` instead of `Present`, stronger summary than "Data Science enthusiast", 2 concrete internship bullets, removing line-break hyphen in "fraud de-tection"). Provided drop-in replacement text for CurricuLens and categorized Skills.
+
+### 🧑 User (2026-11-27)
+Resumed the resume update; re-uploaded the current 1-page resume PDF.
+
+### 🤖 Assistant (Claude Code)
+Re-checked the resume against the 2026-11-22 review: none of the fixes had been applied yet. Verified the CurricuLens retrieval metrics against evals/reports (latest golden-set run, report_20261023_001316: hybrid + rerank Hit@5 1.00, MRR 0.973 vs dense-only 0.909) and noted they were measured on the earlier 1,544-chunk index, before the SoCSE PDFs were added. Gave drop-in text for the profile summary, grouped Skills, a 4-bullet CurricuLens entry with the live URL, project order and cuts, and polish fixes (2025–Present, duplicate SIH prize lines, RabbitMQ/Kafka wording, LaTeX escaping for % and &). Internship bullets left as a template for the user to fill with real work.
+
+### 🧑 User (2026-11-27)
+What evals are we using? Make the CurricuLens title link to curriculens.duckdns.org. Tailor the resume for the Elip (YC W25) SDE / AI intern JD (LLM agents, tool use, structured outputs, retrieval/ranking, semantic search, LLM evals, SQL, production backends).
+
+### 🤖 Assistant (Claude Code)
+Explained the evals from evals/evaluate.py and duk_tutor/verifier.py: (1) offline retrieval ablation on golden_set.jsonl, 46 labelled questions scored (out-of-scope excluded), Hit@k + MRR across dense / BM25 / hybrid RRF / hybrid + cross-encoder, p50/p95 latency; (2) context completeness on completeness_set.jsonl (11 cases) via fact recall of must_include facts in what the LLM sees; (3) generation eval with an LLM-as-a-judge (temperature 0, JSON output: faithfulness, relevance) + citation rate + answer fact recall; no saved report contains generation results, so no numbers are quoted; (4) online rule-based verifier after each live answer. Corrected the earlier "50-question" claim to 46. Gave the LaTeX \href for the clickable title and an Elip-tailored summary, skills and CurricuLens bullets; flagged gaps (tool use/function calling, personalisation, real-user numbers).
+
+### 🧑 User (2026-11-27)
+Is "used by real users" good enough? Make the CurricuLens bullets shorter.
+
+### 🤖 Assistant (Claude Code)
+Yes, if non-test users exist; suggested "used by DUK students" wording. Tightened the Elip CurricuLens entry to 4 short bullets, with LaTeX versions for the arrow and % symbols.

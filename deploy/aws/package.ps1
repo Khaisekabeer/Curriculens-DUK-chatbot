@@ -12,7 +12,8 @@ $out = "dist\curriculens-deploy.tar.gz"
 $exclude = @(
   "__pycache__", ".pytest_cache", ".env",
   "data/vectordb", "data/bm25_index.pkl", "data/chunks.jsonl",
-  "data/chat_logs", "data/logs", "data/placement_images", "data/finetune"
+  "data/chat_logs", "data/logs", "data/placement_images", "data/finetune",
+  "data/*.db", "data/*.db-wal", "data/*.db-shm"
 )
 
 $include = @(

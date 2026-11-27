@@ -1,15 +1,16 @@
 """
-Hybrid retriever: dense + sparse → Reciprocal Rank Fusion → cross-encoder.
+Hybrid retriever: exact course-code boost + dense + sparse → RRF → cross-encoder → MMR.
 
-    query ─┬─► bi-encoder  ─► Chroma (cosine)  ─► top fetch_k ─┐
-           │                                                     ├─► RRF ─► top rerank_k ─► cross-encoder ─► top_k
-           └─► tokenizer   ─► BM25 (keywords)  ─► top fetch_k ─┘
+    query ─┬─► exact code lookup (metadata boost) ─────────────────────────┐
+           ├─► bi-encoder  ─► Chroma (cosine)  ─► top fetch_k ─────────────┼─► RRF ─► exclude seen ─► rerank ─► MMR
+           └─► tokenizer   ─► BM25 (keywords)  ─► top fetch_k ─────────────┘
 
-Why each stage exists
-    Dense   finds paraphrases ("web dev course" ≈ "Web Engineering")
-    Sparse  nails exact tokens (course codes like M4220252, "CRUD", "Django")
-    RRF     merges the two ranked lists without needing comparable scores
-    Rerank  a cross-encoder reads query+chunk *together* — slower, much sharper
+Production upgrades:
+    - Two-tier LRU cache (exact normalized + semantic cosine >= 0.96)
+    - O(1) pinned section hydration (get_sections_by_ids) for zero-latency follow-ups
+    - Seen-section exclusion (exclude_section_ids) for delta / "other courses" queries
+    - Maximal Marginal Relevance (MMR) diversification to remove near-duplicate passages
+    - Lazy heavy ML imports so lightweight modules & unit tests load in milliseconds
 """
 
 from __future__ import annotations
@@ -19,10 +20,9 @@ import re
 import sys
 from dataclasses import dataclass, field
 
-import chromadb
 import numpy as np
-from sentence_transformers import CrossEncoder, SentenceTransformer
 
+from .cache import RetrievalCache
 from .config import Settings, get_settings
 from .pdf_processing import tokenize
 
@@ -59,6 +59,19 @@ def reciprocal_rank_fusion(rank_lists: list[list[str]], k: int = 60) -> dict[str
     return scores
 
 
+_COURSE_CODE = re.compile(r"\b([A-Z]{1,4}\d{3,7}[A-Z]?)\b")
+_IGNORE_CODES = re.compile(r"^(?:CO|PO|PEO|PSO)\d+$", re.IGNORECASE)
+
+
+def extract_course_codes(query: str) -> list[str]:
+    """Extract DUK-style course codes like 'M4220252' or 'CS301' (ignoring CO1/PO1)."""
+    found = []
+    for raw in _COURSE_CODE.findall(query.upper()):
+        if not _IGNORE_CODES.match(raw) and raw not in found:
+            found.append(raw)
+    return found
+
+
 class HybridRetriever:
     def __init__(self, settings: Settings | None = None, load_reranker: bool = True):
         self.settings = s = settings or get_settings()
@@ -81,6 +94,10 @@ class HybridRetriever:
                 f"DUK_EMBEDDING_MODEL is '{s.embedding_model}'. Re-run ingestion."
             )
 
+        # Lazy heavy imports so unit tests / CLI helpers don't pay PyTorch startup cost
+        import chromadb
+        from sentence_transformers import CrossEncoder, SentenceTransformer
+
         self.embedder = SentenceTransformer(s.embedding_model)
         client = chromadb.PersistentClient(path=str(s.chroma_dir))
         self.collection = client.get_collection(s.collection_name)
@@ -90,12 +107,53 @@ class HybridRetriever:
 
         self.years = sorted({y for m in self.metadatas for y in m["years"].split(",") if y})
 
-        # section_id → chunk indices in reading order (for small-to-big expansion)
+        # section_id → chunk indices in reading order (for small-to-big expansion & O(1) pinning)
         self.section_parts: dict[str, list[int]] = {}
+        self.code_to_ids: dict[str, list[str]] = {}
         for i, m in enumerate(self.metadatas):
             self.section_parts.setdefault(m.get("section_id", self.ids[i]), []).append(i)
+            code = (m.get("course_code") or "").strip().upper()
+            if code:
+                self.code_to_ids.setdefault(code, []).append(self.ids[i])
         for parts in self.section_parts.values():
             parts.sort(key=lambda i: self.metadatas[i].get("part", 0))
+
+        self.cache = RetrievalCache(
+            max_entries=s.cache_max_entries,
+            semantic_threshold=s.semantic_cache_threshold,
+        )
+
+    # ---------------- O(1) pinned section hydration ----------------
+
+    def get_sections_by_ids(self, section_ids: list[str]) -> list[RetrievedChunk]:
+        """
+        Hydrate already-pinned course sections directly from memory (0 ms retrieval).
+        Used when the Turn Router detects a follow-up on the active conversation course.
+        """
+        out: list[RetrievedChunk] = []
+        seen: set[str] = set()
+        for sid in section_ids:
+            if not sid or sid in seen:
+                continue
+            parts = self.section_parts.get(sid)
+            if not parts:
+                # Fallback: sid might be a raw chunk_id
+                idx = self.index_of.get(sid)
+                if idx is None:
+                    continue
+                parts = [idx]
+            first = parts[0]
+            base = RetrievedChunk(
+                chunk_id=self.ids[first],
+                text=self.texts[first],
+                metadata=dict(self.metadatas[first]),
+                rrf_score=1.0,
+                rerank_score=5.0,   # pinned from verified prior retrieval
+                ranks={"pinned": 1},
+            )
+            out.append(self.full_section(base) if self.settings.expand_sections else base)
+            seen.add(sid)
+        return out
 
     # ---------------- small-to-big: re-assemble a whole section ----------------
 
@@ -151,10 +209,17 @@ class HybridRetriever:
 
     # ---------------- individual retrievers ----------------
 
-    def dense_search(self, query: str, k: int, year: str | None = None) -> list[str]:
-        q = self.embedder.encode(
-            self.settings.query_instruction + query, normalize_embeddings=True
+    def encode_query(self, query: str) -> np.ndarray:
+        return self.embedder.encode(
+            self.settings.query_instruction + query,
+            normalize_embeddings=True,
+            convert_to_numpy=True,
         )
+
+    def dense_search(
+        self, query: str, k: int, year: str | None = None, query_vec: np.ndarray | None = None
+    ) -> list[str]:
+        q = self.encode_query(query) if query_vec is None else query_vec
         res = self.collection.query(
             query_embeddings=[q.tolist()],
             n_results=k,
@@ -175,28 +240,78 @@ class HybridRetriever:
         top = np.argsort(scores)[::-1][:k]
         return [self.ids[i] for i in top if scores[i] > 0]
 
+    def code_search(self, query: str, year: str | None = None) -> list[str]:
+        """Exact metadata lookup when the student names a course code (e.g. M4220252)."""
+        hits: list[str] = []
+        for code in extract_course_codes(query):
+            for cid in self.code_to_ids.get(code, []):
+                if year and f"year_{year}" not in self.metadatas[self.index_of[cid]]:
+                    continue
+                if cid not in hits:
+                    hits.append(cid)
+        return hits
+
     # ---------------- full pipeline ----------------
 
-    def search(
+    def search_with_meta(
         self,
         query: str,
         top_k: int | None = None,
         year: str | None = None,
         rerank: bool = True,
-    ) -> list[RetrievedChunk]:
+        exclude_section_ids: set[str] | None = None,
+        use_cache: bool = True,
+    ) -> tuple[list[RetrievedChunk], str]:
+        """
+        Run retrieval and return (chunks, retrieval_mode), where retrieval_mode is one of:
+            cache_hit_exact | cache_hit_semantic | fresh
+        """
         s = self.settings
         top_k = top_k or s.top_k
         if year and year not in self.years:
             year = None
 
-        dense = self.dense_search(query, s.fetch_k, year)
+        # Tier 1: Exact normalized cache (0 neural inference!)
+        if use_cache and rerank:
+            exact = self.cache.get_exact(query, year, exclude_section_ids)
+            if exact is not None:
+                return exact[:top_k], "cache_hit_exact"
+
+        # Compute query vector ONCE — reused for both Tier 2 semantic cache and Chroma search
+        q_vec = self.encode_query(query)
+
+        # Tier 2: Semantic cosine cache (skips Chroma + BM25 + slow Cross-Encoder!)
+        if use_cache and rerank:
+            sem = self.cache.get_semantic(q_vec, year, exclude_section_ids)
+            if sem is not None:
+                return sem[:top_k], "cache_hit_semantic"
+
+        if use_cache and rerank:
+            self.cache.record_miss()
+
+        dense = self.dense_search(query, s.fetch_k, year, query_vec=q_vec)
         sparse = self.sparse_search(query, s.fetch_k, year)
-        fused = reciprocal_rank_fusion([dense, sparse], k=s.rrf_k)
+        code_hits = self.code_search(query, year)
+
+        rank_lists = [dense, sparse]
+        if code_hits:
+            # Give exact course-code hits strong weight in RRF
+            rank_lists.extend([code_hits, code_hits])
+        fused = reciprocal_rank_fusion(rank_lists, k=s.rrf_k)
 
         dense_rank = {cid: r for r, cid in enumerate(dense, 1)}
         sparse_rank = {cid: r for r, cid in enumerate(sparse, 1)}
 
-        candidates = sorted(fused, key=fused.get, reverse=True)[: s.rerank_k]
+        ordered_ids = sorted(fused, key=fused.get, reverse=True)
+        if exclude_section_ids:
+            ordered_ids = [
+                cid
+                for cid in ordered_ids
+                if self.metadatas[self.index_of[cid]].get("section_id", cid)
+                not in exclude_section_ids
+            ]
+
+        candidates = ordered_ids[: s.rerank_k]
         results = [
             RetrievedChunk(
                 chunk_id=cid,
@@ -214,7 +329,38 @@ class HybridRetriever:
                 r.rerank_score = float(score)
             results.sort(key=lambda r: r.rerank_score, reverse=True)
 
-        return diversify(results)[:top_k]
+        deduped = diversify(results)
+        final = mmr_diversify(deduped, top_k=max(top_k, s.top_k * 2), lambda_param=s.mmr_lambda)
+
+        if use_cache and rerank:
+            self.cache.put(
+                query,
+                final,
+                year=year,
+                exclude_section_ids=exclude_section_ids,
+                embedding=q_vec,
+            )
+
+        return final[:top_k], "fresh"
+
+    def search(
+        self,
+        query: str,
+        top_k: int | None = None,
+        year: str | None = None,
+        rerank: bool = True,
+        exclude_section_ids: set[str] | None = None,
+        use_cache: bool = True,
+    ) -> list[RetrievedChunk]:
+        results, _ = self.search_with_meta(
+            query,
+            top_k=top_k,
+            year=year,
+            rerank=rerank,
+            exclude_section_ids=exclude_section_ids,
+            use_cache=use_cache,
+        )
+        return results
 
 
 def stitch(a: str, b: str, max_overlap: int = 800) -> str:
@@ -250,6 +396,59 @@ def diversify(results: list[RetrievedChunk]) -> list[RetrievedChunk]:
             seen.add(key)
             unique.append(r)
     return unique
+
+
+def _jaccard(a: set[str], b: set[str]) -> float:
+    if not a or not b:
+        return 0.0
+    return len(a & b) / len(a | b)
+
+
+def mmr_diversify(
+    results: list[RetrievedChunk], top_k: int, lambda_param: float = 0.72
+) -> list[RetrievedChunk]:
+    """
+    Maximal Marginal Relevance (MMR) selection over ranked chunks.
+
+        MMR(d) = λ * norm_relevance(d) - (1 - λ) * max_{s ∈ selected} jaccard(d, s)
+
+    Always keeps the #1 ranked chunk first, then greedily selects remaining
+    chunks that balance relevance against novelty (so two near-identical
+    course descriptions don't crowd out complementary context).
+    """
+    if len(results) <= 1 or top_k <= 1:
+        return results[:top_k]
+
+    has_rerank = any(r.rerank_score is not None for r in results)
+    if has_rerank:
+        # Sigmoid-normalize cross-encoder logits into (0, 1) without distorting
+        # tiny gaps between two equally relevant chunks (unlike min-max scaling).
+        rel = [
+            float(1.0 / (1.0 + np.exp(-np.clip((r.rerank_score or 0.0) / 2.0, -20.0, 20.0))))
+            for r in results
+        ]
+    else:
+        raw_scores = [r.rrf_score for r in results]
+        hi = max(raw_scores) or 1.0
+        rel = [s / hi for s in raw_scores]
+    token_sets = [set(tokenize(r.text)) for r in results]
+
+    selected_idx = [0]
+    remaining = list(range(1, len(results)))
+
+    while remaining and len(selected_idx) < top_k:
+        best_i = remaining[0]
+        best_score = -1e9
+        for i in remaining:
+            max_sim = max(_jaccard(token_sets[i], token_sets[j]) for j in selected_idx)
+            score = lambda_param * rel[i] - (1.0 - lambda_param) * max_sim
+            if score > best_score:
+                best_score = score
+                best_i = i
+        selected_idx.append(best_i)
+        remaining.remove(best_i)
+
+    return [results[i] for i in selected_idx]
 
 
 _YEAR = re.compile(r"\b(20[12]\d)\b")

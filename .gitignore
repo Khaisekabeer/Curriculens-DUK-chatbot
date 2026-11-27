@@ -11,6 +11,9 @@ data/chunks.jsonl
 data/chat_logs/
 data/logs/
 data/finetune/
+data/*.db
+data/*.db-wal
+data/*.db-shm
 models/
 evals/reports/
 

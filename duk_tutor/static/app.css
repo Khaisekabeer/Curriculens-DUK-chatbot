@@ -69,6 +69,7 @@ kbd {
 .logo { width: 34px; height: 34px; }
 .logo-tile { fill: var(--fg); }
 .logo-d { stroke: var(--bg); }
+.logo-ring { stroke: var(--bg); opacity: .35; }
 .logo-spark { fill: var(--bg); }
 
 /* ---------- layout ---------- */
@@ -105,13 +106,106 @@ kbd {
 .chat-item:hover { background: var(--bg-hover); color: var(--fg); }
 .chat-item.active { background: var(--fg); color: var(--bg); }
 .chat-item .t { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.chat-item .del {
-  opacity: 0; border: 0; background: none; color: inherit; padding: 2px; border-radius: 5px; line-height: 0;
+.chat-item .pin-dot { width: 13px; height: 13px; stroke: currentColor; stroke-width: 2; fill: none; opacity: .7; flex-shrink: 0; }
+.chat-item .row-acts { display: inline-flex; gap: 2px; opacity: 0; transition: opacity .12s; }
+.chat-item:hover .row-acts, .chat-item.active .row-acts { opacity: .75; }
+.chat-item .row-acts button {
+  border: 0; background: none; color: inherit; padding: 3px; border-radius: 5px; line-height: 0;
 }
-.chat-item:hover .del, .chat-item.active .del { opacity: .65; }
-.chat-item .del:hover { opacity: 1; }
-.chat-item .del svg { width: 15px; height: 15px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; }
+.chat-item .row-acts button:hover { opacity: 1; background: rgba(128,128,128,.18); }
+.chat-item .row-acts svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .chat-empty { font-size: 13px; color: var(--muted); padding: 6px 10px; }
+
+.search-box {
+  display: flex; align-items: center; gap: 7px; padding: 7px 10px;
+  border-radius: 10px; border: 1px solid var(--line); background: var(--bg);
+}
+.search-box:focus-within { border-color: var(--fg); }
+.search-box svg { width: 15px; height: 15px; stroke: var(--muted); stroke-width: 2; fill: none; stroke-linecap: round; }
+.search-box input {
+  flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: 13.5px var(--font); color: var(--fg);
+}
+.search-box input::placeholder { color: var(--muted); }
+
+.account-card {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 9px;
+  border-radius: 11px; border: 1px solid var(--line); background: var(--bg);
+  text-align: left; transition: border-color .15s;
+}
+.account-card:hover { border-color: var(--fg); }
+.account-avatar {
+  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px;
+  background: var(--fg); color: var(--bg); font: 600 13px var(--font-display); flex-shrink: 0;
+}
+.account-info { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.account-info strong { font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-info small { font-size: 11.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.context-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  font: 500 11.5px var(--font-mono); padding: 4px 8px 4px 10px; border-radius: 999px;
+  border: 1px solid var(--line-strong); background: var(--bg-soft); color: var(--fg-soft);
+  max-width: 260px;
+}
+.context-pill span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.context-pill .unpin-btn {
+  border: 0; background: none; color: inherit; padding: 0 2px; line-height: 1;
+  font-size: 14px; opacity: .65; border-radius: 4px;
+}
+.context-pill .unpin-btn:hover { opacity: 1; background: var(--bg-hover); }
+.context-pill.hidden { display: none; }
+
+.top-auth-btn {
+  padding: 6px 12px; border-radius: 10px; border: 1px solid var(--line-strong);
+  background: var(--bg); color: var(--fg); font-size: 13px; font-weight: 500;
+  white-space: nowrap; transition: border-color .15s, background .15s, color .15s;
+}
+.top-auth-btn:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+
+.mode-badge {
+  font: 500 11px var(--font-mono); padding: 3px 7px; border-radius: 6px;
+  border: 1px solid var(--line-strong); background: var(--bg-soft); color: var(--fg-soft);
+}
+.chip-btn.active { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+
+/* ---------- modal ---------- */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 16px;
+  background: rgba(0,0,0,.45); backdrop-filter: blur(2px);
+}
+.modal-backdrop.hidden, .hidden { display: none !important; }
+.modal {
+  width: min(420px, 100%); background: var(--bg); border: 1px solid var(--line-strong);
+  border-radius: 16px; padding: 18px 20px 20px; box-shadow: var(--shadow);
+  animation: rise .2s ease;
+}
+.modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.modal-head h3 { margin: 0; font: 600 17px var(--font-display); }
+.modal-note { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px; }
+.tab {
+  padding: 8px; border-radius: 9px; border: 1px solid var(--line); background: var(--bg-soft);
+  font-size: 13px; font-weight: 500; color: var(--fg-soft);
+}
+.tab.active { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.modal-form { display: flex; flex-direction: column; gap: 12px; }
+.modal-form input {
+  padding: 9px 11px; border-radius: 9px; border: 1px solid var(--line-strong);
+  background: var(--bg); color: var(--fg); font-size: 14px;
+}
+.modal-form input:focus { outline: none; border-color: var(--fg); box-shadow: var(--focus); }
+.form-err { font-size: 12.5px; padding: 8px 10px; border-radius: 8px; border: 1px dashed var(--fg); color: var(--fg); }
+.modal-actions { display: flex; gap: 8px; margin-top: 4px; }
+.btn-primary {
+  flex: 1; padding: 10px 14px; border-radius: 10px; border: 0;
+  background: var(--fg); color: var(--bg); font-weight: 600; font-size: 14px;
+}
+.btn-primary:hover { opacity: .9; }
+.btn-ghost {
+  padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line-strong);
+  background: none; color: var(--fg); font-size: 14px;
+}
+.btn-ghost:hover { border-color: var(--fg); }
 
 .side-foot { display: flex; flex-direction: column; gap: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
 .field { display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: var(--muted); }
