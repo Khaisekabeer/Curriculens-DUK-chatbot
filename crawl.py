@@ -273,28 +273,13 @@ def discover_schools():
 # YEAR DETECTION
 # ============================================================
 
-YEAR_REGEX = re.compile(
-    r"^(20\d{2})$"
-)
-
+YEAR_REGEX = re.compile(r"\b(20\d{2})\b")
 
 def extract_year(text):
-
     if not text:
         return None
-
-    text = text.strip()
-
-    match = YEAR_REGEX.match(
-        text
-    )
-
-    if match:
-        return int(
-            match.group(1)
-        )
-
-    return None
+    match = YEAR_REGEX.search(text.strip())
+    return int(match.group(1)) if match else None
 
 
 # ============================================================
@@ -335,20 +320,16 @@ def find_syllabus_links(
             strip=True
         )
 
-        year = extract_year(
-            text
+        year = extract_year(text) or extract_year(url)
+        looks_like_syllabus = any(
+            kw in f"{text} {url}".lower()
+            for kw in ("syllabus", "curriculum", "scheme", "course-structure")
         )
 
-        # Strong signal:
-        #
-        # 2026
-        # 2025
-        # 2024
-        #
-        if year:
-
+        # Match either a year link OR any direct PDF mentioning syllabus/curriculum
+        if year or (is_pdf_url(url) and looks_like_syllabus):
             results.append({
-                "year": year,
+                "year": year or "latest",
                 "url": url,
                 "text": text,
             })
@@ -533,7 +514,16 @@ def download_pdf(
             "error": str(e)
         }
 
+PROGRAM_URL_HINTS = ("msc", "mtech", "mba", "phd", "pg-diploma", "syllabus", "programme", "program")
 
+def is_allowed_school_page(next_path, school_path):
+    slug = school_path.strip("/").split("/")[-1].lower()   # e.g. "socse"
+    p = next_path.lower().rstrip("/")
+    return (
+        p.startswith(school_path.lower())
+        or p == f"/{slug}"
+        or p.startswith(f"/{slug}/")
+    )
 # ============================================================
 # CRAWL ONE SCHOOL
 # ============================================================
@@ -593,7 +583,8 @@ def crawl_school(
             current_url
         ).path
 
-        if not current_path.startswith(
+        if not is_allowed_school_page(
+            current_path,
             school_path
         ):
 
@@ -759,7 +750,8 @@ def crawl_school(
                 next_url
             ).path
 
-            if next_path.startswith(
+            if is_allowed_school_page(
+                next_path,
                 school_path
             ):
 

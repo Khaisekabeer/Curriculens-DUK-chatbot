@@ -9,7 +9,32 @@
         "school": "School of Digital Humanities and Liberal Arts",
         "school_url": "https://duk.ac.in/academics/schools/sodhla",
         "pages_crawled": 12,
-        "documents": []
+        "documents": [
+            {
+                "school": "School of Digital Humanities and Liberal Arts",
+                "program": "MASTER OF BUSINESS ADMINISTRATION – Digital University Kerala",
+                "year": 2026,
+                "source_url": "https://duk.ac.in/data/2026/04/MBA-2026-Curriculum.pdf",
+                "source_page": "https://duk.ac.in/academics/schools/sodhla/mba-sodhlia",
+                "result": {
+                    "status": "downloaded",
+                    "path": "data\\pdfs\\School_of_Digital_Humanities_and_Liberal_Arts\\MASTER_OF_BUSINESS_ADMINISTRATION_–_Digital_University_Kerala\\2026.pdf",
+                    "size_bytes": 322920
+                }
+            },
+            {
+                "school": "School of Digital Humanities and Liberal Arts",
+                "program": "MBA – IN SUPPLY CHAIN AND LOGISTICS – Digital University Kerala",
+                "year": 2026,
+                "source_url": "https://duk.ac.in/data/2026/03/MBA_Supply_Chain_Management_and_Logistics_web.pdf",
+                "source_page": "https://duk.ac.in/academics/schools/sodhla/mba-in-supply-chain-and-logistics",
+                "result": {
+                    "status": "downloaded",
+                    "path": "data\\pdfs\\School_of_Digital_Humanities_and_Liberal_Arts\\MBA_–_IN_SUPPLY_CHAIN_AND_LOGISTICS_–_Digital_University_Kerala\\2026.pdf",
+                    "size_bytes": 134873
+                }
+            }
+        ]
     },
     {
         "school": "School of Digital Sciences",
@@ -20,12 +45,22 @@
                 "school": "School of Digital Sciences",
                 "program": "MSc IN COMPUTER SCIENCE WITH SPECIALIZATION IN DATA ANALYTICS – Digital University Kerala",
                 "year": 2026,
+                "source_url": "https://duk.ac.in/data/2026/02/DUAT02.pdf",
+                "source_page": "https://duk.ac.in/academics/schools/sods/msc-in-computer-science-with-specialization-in-data-analytics",
+                "result": {
+                    "status": "exists",
+                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_COMPUTER_SCIENCE_WITH_SPECIALIZATION_IN_DATA_ANALYTICS_–_Digital_University_Kerala\\2026.pdf"
+                }
+            },
+            {
+                "school": "School of Digital Sciences",
+                "program": "MSc IN COMPUTER SCIENCE WITH SPECIALIZATION IN DATA ANALYTICS – Digital University Kerala",
+                "year": 2026,
                 "source_url": "https://duk.ac.in/data/2026/03/M.Sc_.-in-Computer-Science-with-Specialization-in-Data-Analytics.pdf",
                 "source_page": "https://duk.ac.in/academics/schools/sods/msc-in-computer-science-with-specialization-in-data-analytics",
                 "result": {
-                    "status": "downloaded",
-                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_COMPUTER_SCIENCE_WITH_SPECIALIZATION_IN_DATA_ANALYTICS_–_Digital_University_Kerala\\2026.pdf",
-                    "size_bytes": 2939604
+                    "status": "exists",
+                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_COMPUTER_SCIENCE_WITH_SPECIALIZATION_IN_DATA_ANALYTICS_–_Digital_University_Kerala\\2026.pdf"
                 }
             },
             {
@@ -35,9 +70,8 @@
                 "source_url": "https://duk.ac.in/data/2026/03/Syllabus-2025.pdf",
                 "source_page": "https://duk.ac.in/academics/schools/sods/msc-in-computer-science-with-specialization-in-data-analytics",
                 "result": {
-                    "status": "downloaded",
-                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_COMPUTER_SCIENCE_WITH_SPECIALIZATION_IN_DATA_ANALYTICS_–_Digital_University_Kerala\\2025.pdf",
-                    "size_bytes": 1296902
+                    "status": "exists",
+                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_COMPUTER_SCIENCE_WITH_SPECIALIZATION_IN_DATA_ANALYTICS_–_Digital_University_Kerala\\2025.pdf"
                 }
             },
             {
@@ -47,9 +81,8 @@
                 "source_url": "https://duk.ac.in/data/2026/03/Syllabus-2024.pdf",
                 "source_page": "https://duk.ac.in/academics/schools/sods/msc-in-computer-science-with-specialization-in-data-analytics",
                 "result": {
-                    "status": "downloaded",
-                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_COMPUTER_SCIENCE_WITH_SPECIALIZATION_IN_DATA_ANALYTICS_–_Digital_University_Kerala\\2024.pdf",
-                    "size_bytes": 1263799
+                    "status": "exists",
+                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_COMPUTER_SCIENCE_WITH_SPECIALIZATION_IN_DATA_ANALYTICS_–_Digital_University_Kerala\\2024.pdf"
                 }
             },
             {
@@ -59,9 +92,8 @@
                 "source_url": "https://duk.ac.in/data/2026/03/Syllabus-2023.pdf",
                 "source_page": "https://duk.ac.in/academics/schools/sods/msc-in-computer-science-with-specialization-in-data-analytics",
                 "result": {
-                    "status": "downloaded",
-                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_COMPUTER_SCIENCE_WITH_SPECIALIZATION_IN_DATA_ANALYTICS_–_Digital_University_Kerala\\2023.pdf",
-                    "size_bytes": 1362628
+                    "status": "exists",
+                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_COMPUTER_SCIENCE_WITH_SPECIALIZATION_IN_DATA_ANALYTICS_–_Digital_University_Kerala\\2023.pdf"
                 }
             },
             {
@@ -71,9 +103,19 @@
                 "source_url": "https://duk.ac.in/data/2026/03/SYLLABUS-2022.pdf",
                 "source_page": "https://duk.ac.in/academics/schools/sods/msc-in-computer-science-with-specialization-in-data-analytics",
                 "result": {
-                    "status": "downloaded",
-                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_COMPUTER_SCIENCE_WITH_SPECIALIZATION_IN_DATA_ANALYTICS_–_Digital_University_Kerala\\2022.pdf",
-                    "size_bytes": 1340879
+                    "status": "exists",
+                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_COMPUTER_SCIENCE_WITH_SPECIALIZATION_IN_DATA_ANALYTICS_–_Digital_University_Kerala\\2022.pdf"
+                }
+            },
+            {
+                "school": "School of Digital Sciences",
+                "program": "MSc IN DATA SCIENCE AND BIO-AI – Digital University Kerala",
+                "year": 2026,
+                "source_url": "https://duk.ac.in/data/2026/02/DUAT05-BioAI.pdf",
+                "source_page": "https://duk.ac.in/academics/schools/sods/msc-in-data-science-and-bio-ai",
+                "result": {
+                    "status": "exists",
+                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_DATA_SCIENCE_AND_BIO-AI_–_Digital_University_Kerala\\2026.pdf"
                 }
             },
             {
@@ -83,9 +125,8 @@
                 "source_url": "https://duk.ac.in/data/2026/03/MSc-Data-Science-BioAI.pdf",
                 "source_page": "https://duk.ac.in/academics/schools/sods/msc-in-data-science-and-bio-ai",
                 "result": {
-                    "status": "downloaded",
-                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_DATA_SCIENCE_AND_BIO-AI_–_Digital_University_Kerala\\2026.pdf",
-                    "size_bytes": 3001456
+                    "status": "exists",
+                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_DATA_SCIENCE_AND_BIO-AI_–_Digital_University_Kerala\\2026.pdf"
                 }
             },
             {
@@ -95,9 +136,8 @@
                 "source_url": "https://duk.ac.in/data/2026/03/Syllabus-2025.pdf",
                 "source_page": "https://duk.ac.in/academics/schools/sods/msc-in-data-science-and-bio-ai",
                 "result": {
-                    "status": "downloaded",
-                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_DATA_SCIENCE_AND_BIO-AI_–_Digital_University_Kerala\\2025.pdf",
-                    "size_bytes": 1296902
+                    "status": "exists",
+                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_DATA_SCIENCE_AND_BIO-AI_–_Digital_University_Kerala\\2025.pdf"
                 }
             },
             {
@@ -107,9 +147,8 @@
                 "source_url": "https://duk.ac.in/data/2026/03/Syllabus-2024.pdf",
                 "source_page": "https://duk.ac.in/academics/schools/sods/msc-in-data-science-and-bio-ai",
                 "result": {
-                    "status": "downloaded",
-                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_DATA_SCIENCE_AND_BIO-AI_–_Digital_University_Kerala\\2024.pdf",
-                    "size_bytes": 1263799
+                    "status": "exists",
+                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_DATA_SCIENCE_AND_BIO-AI_–_Digital_University_Kerala\\2024.pdf"
                 }
             },
             {
@@ -119,9 +158,8 @@
                 "source_url": "https://duk.ac.in/data/2026/03/Syllabus-2023.pdf",
                 "source_page": "https://duk.ac.in/academics/schools/sods/msc-in-data-science-and-bio-ai",
                 "result": {
-                    "status": "downloaded",
-                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_DATA_SCIENCE_AND_BIO-AI_–_Digital_University_Kerala\\2023.pdf",
-                    "size_bytes": 1362628
+                    "status": "exists",
+                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_DATA_SCIENCE_AND_BIO-AI_–_Digital_University_Kerala\\2023.pdf"
                 }
             },
             {
@@ -131,9 +169,8 @@
                 "source_url": "https://duk.ac.in/data/2026/03/SYLLABUS-2022.pdf",
                 "source_page": "https://duk.ac.in/academics/schools/sods/msc-in-data-science-and-bio-ai",
                 "result": {
-                    "status": "downloaded",
-                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_DATA_SCIENCE_AND_BIO-AI_–_Digital_University_Kerala\\2022.pdf",
-                    "size_bytes": 1340879
+                    "status": "exists",
+                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_DATA_SCIENCE_AND_BIO-AI_–_Digital_University_Kerala\\2022.pdf"
                 }
             },
             {
@@ -143,9 +180,19 @@
                 "source_url": "https://duk.ac.in/data/2026/03/M.Sc_.-in-Data-Science-FinTech.pdf",
                 "source_page": "https://duk.ac.in/academics/schools/sods/msc-in-data-science-and-fintech",
                 "result": {
-                    "status": "downloaded",
-                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_DATA_SCIENCE_AND_FINTECH_–_Digital_University_Kerala\\2026.pdf",
-                    "size_bytes": 3016092
+                    "status": "exists",
+                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_DATA_SCIENCE_AND_FINTECH_–_Digital_University_Kerala\\2026.pdf"
+                }
+            },
+            {
+                "school": "School of Digital Sciences",
+                "program": "MSc IN DATA SCIENCE AND COMPUTATIONAL MODELLING – Digital University Kerala",
+                "year": 2026,
+                "source_url": "https://duk.ac.in/data/2026/02/DUAT02.pdf",
+                "source_page": "https://duk.ac.in/academics/schools/sods/msc-in-data-science-and-computational-modelling",
+                "result": {
+                    "status": "exists",
+                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_DATA_SCIENCE_AND_COMPUTATIONAL_MODELLING_–_Digital_University_Kerala\\2026.pdf"
                 }
             },
             {
@@ -155,9 +202,8 @@
                 "source_url": "https://duk.ac.in/data/2026/03/M.Sc_.-in-Data-Science-Computational-Modelling.pdf",
                 "source_page": "https://duk.ac.in/academics/schools/sods/msc-in-data-science-and-computational-modelling",
                 "result": {
-                    "status": "downloaded",
-                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_DATA_SCIENCE_AND_COMPUTATIONAL_MODELLING_–_Digital_University_Kerala\\2026.pdf",
-                    "size_bytes": 3010838
+                    "status": "exists",
+                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_DATA_SCIENCE_AND_COMPUTATIONAL_MODELLING_–_Digital_University_Kerala\\2026.pdf"
                 }
             },
             {
@@ -167,9 +213,8 @@
                 "source_url": "https://duk.ac.in/data/2026/03/Syllabus-2025.pdf",
                 "source_page": "https://duk.ac.in/academics/schools/sods/msc-in-data-science-and-computational-modelling",
                 "result": {
-                    "status": "downloaded",
-                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_DATA_SCIENCE_AND_COMPUTATIONAL_MODELLING_–_Digital_University_Kerala\\2025.pdf",
-                    "size_bytes": 1296902
+                    "status": "exists",
+                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_DATA_SCIENCE_AND_COMPUTATIONAL_MODELLING_–_Digital_University_Kerala\\2025.pdf"
                 }
             },
             {
@@ -179,9 +224,8 @@
                 "source_url": "https://duk.ac.in/data/2026/03/Syllabus-2024.pdf",
                 "source_page": "https://duk.ac.in/academics/schools/sods/msc-in-data-science-and-computational-modelling",
                 "result": {
-                    "status": "downloaded",
-                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_DATA_SCIENCE_AND_COMPUTATIONAL_MODELLING_–_Digital_University_Kerala\\2024.pdf",
-                    "size_bytes": 1263799
+                    "status": "exists",
+                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_DATA_SCIENCE_AND_COMPUTATIONAL_MODELLING_–_Digital_University_Kerala\\2024.pdf"
                 }
             },
             {
@@ -191,9 +235,8 @@
                 "source_url": "https://duk.ac.in/data/2026/03/Syllabus-2023.pdf",
                 "source_page": "https://duk.ac.in/academics/schools/sods/msc-in-data-science-and-computational-modelling",
                 "result": {
-                    "status": "downloaded",
-                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_DATA_SCIENCE_AND_COMPUTATIONAL_MODELLING_–_Digital_University_Kerala\\2023.pdf",
-                    "size_bytes": 1362628
+                    "status": "exists",
+                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_DATA_SCIENCE_AND_COMPUTATIONAL_MODELLING_–_Digital_University_Kerala\\2023.pdf"
                 }
             },
             {
@@ -203,9 +246,19 @@
                 "source_url": "https://duk.ac.in/data/2026/03/SYLLABUS-2022.pdf",
                 "source_page": "https://duk.ac.in/academics/schools/sods/msc-in-data-science-and-computational-modelling",
                 "result": {
-                    "status": "downloaded",
-                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_DATA_SCIENCE_AND_COMPUTATIONAL_MODELLING_–_Digital_University_Kerala\\2022.pdf",
-                    "size_bytes": 1340879
+                    "status": "exists",
+                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_DATA_SCIENCE_AND_COMPUTATIONAL_MODELLING_–_Digital_University_Kerala\\2022.pdf"
+                }
+            },
+            {
+                "school": "School of Digital Sciences",
+                "program": "MSc IN DATA SCIENCE AND GEOINFORMATICS – Digital University Kerala",
+                "year": 2026,
+                "source_url": "https://duk.ac.in/data/2026/02/DUAT06-Geoinformatics.pdf",
+                "source_page": "https://duk.ac.in/academics/schools/sods/msc-in-data-science-and-geoinformatics",
+                "result": {
+                    "status": "exists",
+                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_DATA_SCIENCE_AND_GEOINFORMATICS_–_Digital_University_Kerala\\2026.pdf"
                 }
             },
             {
@@ -215,9 +268,8 @@
                 "source_url": "https://duk.ac.in/data/2026/03/MSc-in-Data-Science-Geoinformatics.pdf",
                 "source_page": "https://duk.ac.in/academics/schools/sods/msc-in-data-science-and-geoinformatics",
                 "result": {
-                    "status": "downloaded",
-                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_DATA_SCIENCE_AND_GEOINFORMATICS_–_Digital_University_Kerala\\2026.pdf",
-                    "size_bytes": 2996797
+                    "status": "exists",
+                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_DATA_SCIENCE_AND_GEOINFORMATICS_–_Digital_University_Kerala\\2026.pdf"
                 }
             },
             {
@@ -227,9 +279,8 @@
                 "source_url": "https://duk.ac.in/data/2026/03/Syllabus-2025.pdf",
                 "source_page": "https://duk.ac.in/academics/schools/sods/msc-in-data-science-and-geoinformatics",
                 "result": {
-                    "status": "downloaded",
-                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_DATA_SCIENCE_AND_GEOINFORMATICS_–_Digital_University_Kerala\\2025.pdf",
-                    "size_bytes": 1296902
+                    "status": "exists",
+                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_DATA_SCIENCE_AND_GEOINFORMATICS_–_Digital_University_Kerala\\2025.pdf"
                 }
             },
             {
@@ -239,9 +290,8 @@
                 "source_url": "https://duk.ac.in/data/2026/03/Syllabus-2024.pdf",
                 "source_page": "https://duk.ac.in/academics/schools/sods/msc-in-data-science-and-geoinformatics",
                 "result": {
-                    "status": "downloaded",
-                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_DATA_SCIENCE_AND_GEOINFORMATICS_–_Digital_University_Kerala\\2024.pdf",
-                    "size_bytes": 1263799
+                    "status": "exists",
+                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_DATA_SCIENCE_AND_GEOINFORMATICS_–_Digital_University_Kerala\\2024.pdf"
                 }
             },
             {
@@ -251,9 +301,8 @@
                 "source_url": "https://duk.ac.in/data/2026/03/Syllabus-2023.pdf",
                 "source_page": "https://duk.ac.in/academics/schools/sods/msc-in-data-science-and-geoinformatics",
                 "result": {
-                    "status": "downloaded",
-                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_DATA_SCIENCE_AND_GEOINFORMATICS_–_Digital_University_Kerala\\2023.pdf",
-                    "size_bytes": 1362628
+                    "status": "exists",
+                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_DATA_SCIENCE_AND_GEOINFORMATICS_–_Digital_University_Kerala\\2023.pdf"
                 }
             },
             {
@@ -263,9 +312,8 @@
                 "source_url": "https://duk.ac.in/data/2026/03/SYLLABUS-2022.pdf",
                 "source_page": "https://duk.ac.in/academics/schools/sods/msc-in-data-science-and-geoinformatics",
                 "result": {
-                    "status": "downloaded",
-                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_DATA_SCIENCE_AND_GEOINFORMATICS_–_Digital_University_Kerala\\2022.pdf",
-                    "size_bytes": 1340879
+                    "status": "exists",
+                    "path": "data\\pdfs\\School_of_Digital_Sciences\\MSc_IN_DATA_SCIENCE_AND_GEOINFORMATICS_–_Digital_University_Kerala\\2022.pdf"
                 }
             }
         ]
@@ -282,9 +330,8 @@
                 "source_url": "https://duk.ac.in/data/2026/03/SoESA_Syllabus_2026.pdf",
                 "source_page": "https://duk.ac.in/academics/schools/soesa-2/msc-applied-physics",
                 "result": {
-                    "status": "downloaded",
-                    "path": "data\\pdfs\\School_of_Electronic_Systems_and_Automation\\MSc_IN_APPLIED_PHYSICS_–_Digital_University_Kerala\\2026.pdf",
-                    "size_bytes": 1230260
+                    "status": "exists",
+                    "path": "data\\pdfs\\School_of_Electronic_Systems_and_Automation\\MSc_IN_APPLIED_PHYSICS_–_Digital_University_Kerala\\2026.pdf"
                 }
             },
             {
@@ -294,9 +341,8 @@
                 "source_url": "https://duk.ac.in/data/2026/03/SoESA_Course-Details-for-Post-Graduate-Programs_2024-and-2025.pdf",
                 "source_page": "https://duk.ac.in/academics/schools/soesa-2/msc-applied-physics",
                 "result": {
-                    "status": "downloaded",
-                    "path": "data\\pdfs\\School_of_Electronic_Systems_and_Automation\\MSc_IN_APPLIED_PHYSICS_–_Digital_University_Kerala\\2025.pdf",
-                    "size_bytes": 2316560
+                    "status": "exists",
+                    "path": "data\\pdfs\\School_of_Electronic_Systems_and_Automation\\MSc_IN_APPLIED_PHYSICS_–_Digital_University_Kerala\\2025.pdf"
                 }
             },
             {
@@ -306,9 +352,8 @@
                 "source_url": "https://duk.ac.in/data/2026/03/SoESA_Course-Details-for-Post-Graduate-Programs_2024-and-2025.pdf",
                 "source_page": "https://duk.ac.in/academics/schools/soesa-2/msc-applied-physics",
                 "result": {
-                    "status": "downloaded",
-                    "path": "data\\pdfs\\School_of_Electronic_Systems_and_Automation\\MSc_IN_APPLIED_PHYSICS_–_Digital_University_Kerala\\2024.pdf",
-                    "size_bytes": 2316560
+                    "status": "exists",
+                    "path": "data\\pdfs\\School_of_Electronic_Systems_and_Automation\\MSc_IN_APPLIED_PHYSICS_–_Digital_University_Kerala\\2024.pdf"
                 }
             },
             {
@@ -318,9 +363,8 @@
                 "source_url": "https://duk.ac.in/data/2024/04/SoESA-Curriculum-2023.pdf",
                 "source_page": "https://duk.ac.in/academics/schools/soesa-2/msc-applied-physics",
                 "result": {
-                    "status": "downloaded",
-                    "path": "data\\pdfs\\School_of_Electronic_Systems_and_Automation\\MSc_IN_APPLIED_PHYSICS_–_Digital_University_Kerala\\2023.pdf",
-                    "size_bytes": 688261
+                    "status": "exists",
+                    "path": "data\\pdfs\\School_of_Electronic_Systems_and_Automation\\MSc_IN_APPLIED_PHYSICS_–_Digital_University_Kerala\\2023.pdf"
                 }
             },
             {
@@ -330,9 +374,8 @@
                 "source_url": "https://duk.ac.in/data/2026/03/SoESA_Syllabus_2026.pdf",
                 "source_page": "https://duk.ac.in/academics/schools/soesa-2/msc-electronic",
                 "result": {
-                    "status": "downloaded",
-                    "path": "data\\pdfs\\School_of_Electronic_Systems_and_Automation\\MSc_IN_ELECTRONICS_–_Digital_University_Kerala\\2026.pdf",
-                    "size_bytes": 1230260
+                    "status": "exists",
+                    "path": "data\\pdfs\\School_of_Electronic_Systems_and_Automation\\MSc_IN_ELECTRONICS_–_Digital_University_Kerala\\2026.pdf"
                 }
             },
             {
@@ -342,9 +385,8 @@
                 "source_url": "https://duk.ac.in/data/2026/03/SoESA_Course-Details-for-Post-Graduate-Programs_2024-and-2025.pdf",
                 "source_page": "https://duk.ac.in/academics/schools/soesa-2/msc-electronic",
                 "result": {
-                    "status": "downloaded",
-                    "path": "data\\pdfs\\School_of_Electronic_Systems_and_Automation\\MSc_IN_ELECTRONICS_–_Digital_University_Kerala\\2025.pdf",
-                    "size_bytes": 2316560
+                    "status": "exists",
+                    "path": "data\\pdfs\\School_of_Electronic_Systems_and_Automation\\MSc_IN_ELECTRONICS_–_Digital_University_Kerala\\2025.pdf"
                 }
             },
             {
@@ -354,9 +396,8 @@
                 "source_url": "https://duk.ac.in/data/2026/03/SoESA_Course-Details-for-Post-Graduate-Programs_2024-and-2025.pdf",
                 "source_page": "https://duk.ac.in/academics/schools/soesa-2/msc-electronic",
                 "result": {
-                    "status": "downloaded",
-                    "path": "data\\pdfs\\School_of_Electronic_Systems_and_Automation\\MSc_IN_ELECTRONICS_–_Digital_University_Kerala\\2024.pdf",
-                    "size_bytes": 2316560
+                    "status": "exists",
+                    "path": "data\\pdfs\\School_of_Electronic_Systems_and_Automation\\MSc_IN_ELECTRONICS_–_Digital_University_Kerala\\2024.pdf"
                 }
             },
             {
@@ -366,9 +407,8 @@
                 "source_url": "https://duk.ac.in/data/2024/04/SoESA-Curriculum-2023.pdf",
                 "source_page": "https://duk.ac.in/academics/schools/soesa-2/msc-electronic",
                 "result": {
-                    "status": "downloaded",
-                    "path": "data\\pdfs\\School_of_Electronic_Systems_and_Automation\\MSc_IN_ELECTRONICS_–_Digital_University_Kerala\\2023.pdf",
-                    "size_bytes": 688261
+                    "status": "exists",
+                    "path": "data\\pdfs\\School_of_Electronic_Systems_and_Automation\\MSc_IN_ELECTRONICS_–_Digital_University_Kerala\\2023.pdf"
                 }
             },
             {
@@ -378,9 +418,8 @@
                 "source_url": "https://duk.ac.in/data/2026/03/SoESA_Syllabus_2026.pdf",
                 "source_page": "https://duk.ac.in/academics/schools/soesa-2/mtech-electronics-engineering",
                 "result": {
-                    "status": "downloaded",
-                    "path": "data\\pdfs\\School_of_Electronic_Systems_and_Automation\\MTech_IN_ELECTRONICS_ENGINEERING_–_Digital_University_Kerala\\2026.pdf",
-                    "size_bytes": 1230260
+                    "status": "exists",
+                    "path": "data\\pdfs\\School_of_Electronic_Systems_and_Automation\\MTech_IN_ELECTRONICS_ENGINEERING_–_Digital_University_Kerala\\2026.pdf"
                 }
             },
             {
@@ -390,9 +429,8 @@
                 "source_url": "https://duk.ac.in/data/2026/03/SoESA_Course-Details-for-Post-Graduate-Programs_2024-and-2025.pdf",
                 "source_page": "https://duk.ac.in/academics/schools/soesa-2/mtech-electronics-engineering",
                 "result": {
-                    "status": "downloaded",
-                    "path": "data\\pdfs\\School_of_Electronic_Systems_and_Automation\\MTech_IN_ELECTRONICS_ENGINEERING_–_Digital_University_Kerala\\2025.pdf",
-                    "size_bytes": 2316560
+                    "status": "exists",
+                    "path": "data\\pdfs\\School_of_Electronic_Systems_and_Automation\\MTech_IN_ELECTRONICS_ENGINEERING_–_Digital_University_Kerala\\2025.pdf"
                 }
             },
             {
@@ -402,9 +440,8 @@
                 "source_url": "https://duk.ac.in/data/2026/03/SoESA_Course-Details-for-Post-Graduate-Programs_2024-and-2025.pdf",
                 "source_page": "https://duk.ac.in/academics/schools/soesa-2/mtech-electronics-engineering",
                 "result": {
-                    "status": "downloaded",
-                    "path": "data\\pdfs\\School_of_Electronic_Systems_and_Automation\\MTech_IN_ELECTRONICS_ENGINEERING_–_Digital_University_Kerala\\2024.pdf",
-                    "size_bytes": 2316560
+                    "status": "exists",
+                    "path": "data\\pdfs\\School_of_Electronic_Systems_and_Automation\\MTech_IN_ELECTRONICS_ENGINEERING_–_Digital_University_Kerala\\2024.pdf"
                 }
             },
             {
@@ -414,9 +451,8 @@
                 "source_url": "https://duk.ac.in/data/2024/04/SoESA-Curriculum-2023.pdf",
                 "source_page": "https://duk.ac.in/academics/schools/soesa-2/mtech-electronics-engineering",
                 "result": {
-                    "status": "downloaded",
-                    "path": "data\\pdfs\\School_of_Electronic_Systems_and_Automation\\MTech_IN_ELECTRONICS_ENGINEERING_–_Digital_University_Kerala\\2023.pdf",
-                    "size_bytes": 688261
+                    "status": "exists",
+                    "path": "data\\pdfs\\School_of_Electronic_Systems_and_Automation\\MTech_IN_ELECTRONICS_ENGINEERING_–_Digital_University_Kerala\\2023.pdf"
                 }
             }
         ]
@@ -433,9 +469,8 @@
                 "source_url": "https://duk.ac.in/data/2026/03/MSc-Ecology_2024-Admission.pdf",
                 "source_page": "https://duk.ac.in/academics/schools/soi-2/msc-school-of-informatics",
                 "result": {
-                    "status": "downloaded",
-                    "path": "data\\pdfs\\School_of_Informatics\\MSc_IN_ECOLOGY_–_Digital_University_Kerala\\2024.pdf",
-                    "size_bytes": 153873
+                    "status": "exists",
+                    "path": "data\\pdfs\\School_of_Informatics\\MSc_IN_ECOLOGY_–_Digital_University_Kerala\\2024.pdf"
                 }
             },
             {
@@ -445,9 +480,8 @@
                 "source_url": "https://duk.ac.in/data/2024/04/MSc-Ecology_Revised-Syllabus_2023_Finalised.pdf",
                 "source_page": "https://duk.ac.in/academics/schools/soi-2/msc-school-of-informatics",
                 "result": {
-                    "status": "downloaded",
-                    "path": "data\\pdfs\\School_of_Informatics\\MSc_IN_ECOLOGY_–_Digital_University_Kerala\\2023.pdf",
-                    "size_bytes": 446979
+                    "status": "exists",
+                    "path": "data\\pdfs\\School_of_Informatics\\MSc_IN_ECOLOGY_–_Digital_University_Kerala\\2023.pdf"
                 }
             },
             {
@@ -457,9 +491,8 @@
                 "source_url": "https://duk.ac.in/data/2026/03/MSc-Environmental-Sustainability-One-Year.pdf",
                 "source_page": "https://duk.ac.in/academics/schools/soi-2/msc-environmental-sustainability-one-year",
                 "result": {
-                    "status": "downloaded",
-                    "path": "data\\pdfs\\School_of_Informatics\\MSc_ENVIRONMENTAL_SUSTAINABILITY_(ONE_YEAR)_–_Digital_University_Kerala\\2026.pdf",
-                    "size_bytes": 477935
+                    "status": "exists",
+                    "path": "data\\pdfs\\School_of_Informatics\\MSc_ENVIRONMENTAL_SUSTAINABILITY_(ONE_YEAR)_–_Digital_University_Kerala\\2026.pdf"
                 }
             }
         ]
