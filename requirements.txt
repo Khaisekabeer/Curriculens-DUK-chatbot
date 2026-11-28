@@ -16,7 +16,7 @@ transformers==4.57.1           # pinned: sentence-transformers 3.0 predates tran
 huggingface-hub==0.36.0
 
 # LLM client
-ollama==0.6.2
+ollama==0.6.3
 
 # Web API
 fastapi>=0.115
