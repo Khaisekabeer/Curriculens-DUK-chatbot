@@ -4,7 +4,7 @@
 # and docs/06-fine-tuning.md.
 
 # PDF text extraction
-pymupdf>=1.24,<2
+pymupdf>=2.1,<3
 
 # Retrieval
 # Pinned to the versions tested on the dev laptop (Nov 2026), so a server
